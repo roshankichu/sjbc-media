@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="ml" id="htmlRoot">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+  <title id="pageTabTitle">SJBC MANIVILA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SJBC MANIVILA — Mobile-First Church News Portal
+   ============================================================ */
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --ink:#050810; --deep:#0a0d1f; --surface:#0f1428; --panel:#141c35; --lift:#1a2444;
+  --gold:#f5c842; --gold-lt:#ffd966; --gold-dim:#c9972a; --amber:#e8a020;
+  --sky:#4fc3f7; --sky-lt:#81d4fa; --crimson:#ff5252; --mint:#00e5a0;
+  --text:#f0f4ff; --text-sub:#b8c5e0; --text-dim:#7b8db0; --text-faint:#3d4f70;
+  --g-bg:rgba(255,255,255,0.05); --g-bg-md:rgba(255,255,255,0.08); --g-bg-hi:rgba(255,255,255,0.12);
+  --g-border:rgba(255,255,255,0.10); --g-border-hi:rgba(255,255,255,0.20);
+  --g-shadow:0 8px 32px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.08);
+  --g-shadow-lg:0 20px 60px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.10);
+  --neu-shadow:4px 4px 12px rgba(0,0,0,0.5),-2px -2px 8px rgba(255,255,255,0.03);
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:28px;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94); --spring:cubic-bezier(0.34,1.56,0.64,1);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+body.theme-emerald{--gold:#22c55e;--gold-lt:#4ade80;--gold-dim:#16a34a;--amber:#15803d;--sky:#86efac;--ink:#020f07;--deep:#041a0c;--surface:#061f10;--panel:#0a2d18}
+body.theme-royal{--gold:#a78bfa;--gold-lt:#c4b5fd;--gold-dim:#7c3aed;--amber:#6d28d9;--sky:#93c5fd;--ink:#040412;--deep:#08082a;--surface:#0d0d38;--panel:#131358}
+body.theme-crimson{--gold:#ff6b6b;--gold-lt:#ff8e8e;--gold-dim:#dc2626;--amber:#b91c1c;--sky:#fca5a5;--ink:#120106;--deep:#1e0509;--surface:#2d0810;--panel:#3d0c18}
+body.theme-ocean{--gold:#38bdf8;--gold-lt:#7dd3fc;--gold-dim:#0284c7;--amber:#0369a1;--sky:#bae6fd;--ink:#010a12;--deep:#011525;--surface:#02213a;--panel:#032d50}
+body.theme-sunset{--gold:#fb923c;--gold-lt:#fdba74;--gold-dim:#c2410c;--amber:#b45309;--sky:#fde68a;--ink:#120700;--deep:#1f0e00;--surface:#2d1500;--panel:#3d1e00}
+body.theme-violet{--gold:#d946ef;--gold-lt:#e879f9;--gold-dim:#a21caf;--amber:#86198f;--sky:#f0abfc;--ink:#0d0212;--deep:#160520;--surface:#220830;--panel:#300c42}
+body.theme-teal{--gold:#2dd4bf;--gold-lt:#5eead4;--gold-dim:#0d9488;--amber:#0f766e;--sky:#99f6e4;--ink:#000d0c;--deep:#011715;--surface:#022020;--panel:#03302e}
+body.theme-amber{--gold:#fbbf24;--gold-lt:#fcd34d;--gold-dim:#d97706;--amber:#b45309;--sky:#fef08a;--ink:#120900;--deep:#1f1000;--surface:#2d1600;--panel:#3d2000}
+body.theme-white{--ink:#f8fafc;--deep:#f0f4f8;--surface:#fff;--panel:#e8eff8;--lift:#dae5f5;--text:#0d1b36;--text-sub:#374365;--text-dim:#5a6a8a;--text-faint:#9aa5bc;--g-bg:rgba(255,255,255,0.6);--g-bg-md:rgba(255,255,255,0.75);--g-border:rgba(0,0,0,0.10);--g-border-hi:rgba(0,0,0,0.18);--g-shadow:0 8px 32px rgba(0,0,50,0.15),inset 0 1px 0 rgba(255,255,255,0.9)}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative;transition:background 0.6s,color 0.4s}
+
+/* ORBS — subtle on mobile */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.10;animation:orbFloat 22s ease-in-out infinite}
+.orb-1{width:400px;height:400px;background:radial-gradient(circle,var(--gold),transparent 65%);top:-100px;left:-100px}
+.orb-2{width:360px;height:360px;background:radial-gradient(circle,var(--sky),transparent 65%);top:40%;right:-80px;animation-delay:-8s}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,#8b2fc9,transparent 65%);bottom:0;left:20%;animation-delay:-16s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)scale(1)}33%{transform:translate(20px,-30px)scale(1.05)}66%{transform:translate(-15px,20px)scale(0.96)}}
+#homePage,#newsFullPage,#adminFullPage,.modal-overlay{position:relative;z-index:1}
+
+/* ===== ROLLING AD ===== */
+.ad-rolling-bar{background:linear-gradient(90deg,rgba(0,0,0,0.5),var(--deep) 15%,var(--deep) 85%,rgba(0,0,0,0.5));border-bottom:1px solid var(--gold-dim);display:flex;align-items:center;height:34px;overflow:hidden;position:relative;z-index:200}
+.ad-rolling-label{background:var(--gold);color:var(--ink);font-weight:900;font-size:0.6rem;padding:0 18px 0 12px;height:100%;display:flex;align-items:center;letter-spacing:2px;flex-shrink:0;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%)}
+.ad-rolling-track{flex:1;overflow:hidden}
+.ad-rolling-content{white-space:nowrap;display:inline-block;color:var(--gold-lt);font-size:0.78rem;font-weight:500;animation:rollingAd 55s linear infinite;padding-left:100%}
+@keyframes rollingAd{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== HEADER ===== */
+.site-header{background:rgba(5,8,16,0.88);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--g-border);position:sticky;top:0;z-index:100;box-shadow:0 4px 24px rgba(0,0,0,0.45)}
+body.theme-white .site-header{background:rgba(248,250,252,0.92)}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px}
+.header-logo-area{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cross-emblem{font-size:1.7rem;color:var(--gold);animation:glowCross 3s ease-in-out infinite}
+.header-logo-img{height:40px;width:auto;object-fit:contain}
+@keyframes glowCross{0%,100%{filter:drop-shadow(0 0 6px var(--gold-dim))}50%{filter:drop-shadow(0 0 18px var(--gold))}}
+.header-text{text-align:center;flex:1;min-width:0}
+.site-title{font-family:'Noto Serif Malayalam',serif;font-size:1.15rem;color:var(--text);letter-spacing:1px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-lt);font-size:0.72rem;letter-spacing:2px;margin-top:2px;display:none}
+
+/* hamburger menu btn */
+.menu-btn{background:var(--g-bg);border:1px solid var(--g-border);color:var(--text);width:38px;height:38px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0;transition:all 0.25s}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--gold);border-radius:2px;transition:all 0.25s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile Nav Drawer */
+.nav-drawer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;pointer-events:none}
+.nav-drawer-backdrop{position:absolute;inset:0;background:rgba(5,8,16,0.7);backdrop-filter:blur(4px);opacity:0;transition:opacity 0.3s}
+.nav-drawer.open .nav-drawer-backdrop{opacity:1;pointer-events:all}
+.main-nav{position:absolute;top:0;left:-100%;width:76%;max-width:300px;height:100%;background:var(--deep);border-right:1px solid var(--g-border);padding:0;display:flex;flex-direction:column;transition:left 0.35s var(--ease);box-shadow:4px 0 40px rgba(0,0,0,0.5);pointer-events:all}
+.nav-drawer.open .main-nav{left:0}
+.nav-header{padding:20px 18px 12px;border-bottom:1px solid var(--g-border);display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Noto Serif Malayalam',serif;font-size:0.95rem;color:var(--gold-lt)}
+.nav-close-btn{background:var(--g-bg);border:1px solid var(--g-border);color:var(--text-dim);width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-links{padding:12px 10px;flex:1;overflow-y:auto}
+.nav-link{display:flex;align-items:center;gap:10px;color:var(--text-sub);text-decoration:none;padding:12px 14px;border-radius:var(--r-sm);font-size:0.9rem;font-weight:500;transition:all 0.25s;width:100%;background:transparent;border:none;cursor:pointer;text-align:left;margin-bottom:3px}
+.nav-link:hover,.nav-link.active{color:var(--gold-lt);background:rgba(245,200,66,0.08)}
+.nav-link .nav-icon{font-size:1.1rem;width:22px;flex-shrink:0}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(160deg,var(--ink) 0%,var(--deep) 50%,var(--surface) 100%)}
+.hero-bg-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0.25;transition:opacity 0.5s}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(5,8,16,0.35) 0%,transparent 40%,rgba(5,8,16,0.5) 100%),radial-gradient(ellipse at 30% 50%,rgba(245,200,66,0.10) 0%,transparent 55%)}
+.hero-content{text-align:center;z-index:2;padding:36px 20px;animation:heroFadeIn 1s ease forwards}
+@keyframes heroFadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-logo-wrap{margin-bottom:14px;display:none}
+.hero-logo-img{height:72px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5))}
+.hero-cross{font-size:2.4rem;color:var(--gold);display:block;margin-bottom:12px;animation:glowCross 3s ease-in-out infinite}
+.hero-title{font-family:'Noto Serif Malayalam',serif;font-size:1.65rem;color:var(--text);font-weight:700;margin-bottom:7px;text-shadow:0 3px 16px rgba(0,0,0,0.6);line-height:1.3}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-lt);font-size:0.95rem;letter-spacing:1.5px}
+.hero-divider{width:56px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto}
+.hero-verse{font-family:'Noto Serif Malayalam',serif;color:rgba(240,244,255,0.65);font-size:0.87rem;font-style:italic;max-width:340px;margin:0 auto;line-height:1.8}
+
+/* ===== TICKERS ===== */
+.scripture-ticker{background:linear-gradient(90deg,rgba(245,200,66,0.10),rgba(245,200,66,0.05) 50%,rgba(245,200,66,0.10));border-bottom:1px solid rgba(245,200,66,0.2);display:flex;align-items:center;height:38px;overflow:hidden}
+.ticker-label{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--ink);padding:0 18px 0 12px;height:100%;display:flex;align-items:center;font-weight:900;font-size:0.62rem;letter-spacing:1px;flex-shrink:0;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%)}
+.ticker-track{flex:1;overflow:hidden}
+.ticker-content{color:var(--gold-lt);font-family:'Noto Serif Malayalam',serif;font-size:0.82rem;white-space:nowrap;animation:tickerScroll 55s linear infinite;display:inline-block;padding-left:100%}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.news-ticker-bar{background:rgba(10,13,31,0.65);backdrop-filter:blur(6px);border-bottom:1px solid var(--g-border);display:flex;align-items:center;height:34px;overflow:hidden}
+body.theme-white .news-ticker-bar{background:rgba(240,244,248,0.85)}
+.news-ticker-label{background:rgba(245,200,66,0.08);border-right:1px solid rgba(245,200,66,0.2);color:var(--gold-lt);padding:0 12px;height:100%;display:flex;align-items:center;font-weight:700;font-size:0.68rem;flex-shrink:0}
+.news-ticker-track{flex:1;overflow:hidden}
+.news-ticker-inner{color:var(--text-sub);font-size:0.76rem;white-space:nowrap;animation:tickerScroll 40s linear infinite;display:inline-block;padding-left:100%}
+
+/* ===== MAIN LAYOUT ===== */
+.main-content{max-width:1000px;margin:0 auto;padding:20px 14px 100px}
+.section-page{display:flex;flex-direction:column;gap:24px}
+.section-page.hidden{display:none !important}
+.content-area{min-width:0}
+.full-section-content{width:100%}
+
+/* SECTION HEADER */
+.section-header{margin-bottom:20px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--text);display:flex;align-items:baseline;gap:10px;font-weight:700;flex-wrap:wrap}
+.section-title span{font-family:'Noto Serif Malayalam',serif;font-size:0.85rem;color:var(--text-dim);font-weight:400}
+.section-line{width:48px;height:3px;background:linear-gradient(90deg,var(--gold),var(--sky));margin-top:8px;border-radius:2px}
+
+/* GLASS CARD */
+.glass-card{background:var(--g-bg);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--g-border);border-radius:var(--r-md);box-shadow:var(--g-shadow)}
+
+/* ===== NEWS CARDS ===== */
+.news-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.news-card{background:var(--g-bg);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--g-border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--g-shadow);cursor:pointer;transition:all 0.35s var(--ease);animation:fadeInUp 0.5s ease forwards;opacity:0;position:relative}
+.news-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 50%);pointer-events:none;z-index:0}
+.news-card:active{transform:scale(0.98)}
+.card-img{width:100%;height:180px;object-fit:cover;display:block;transition:transform 0.5s;position:relative;z-index:1}
+.news-card:first-child .card-img{height:220px}
+.card-img-wrap{overflow:hidden;position:relative}
+.card-category-badge{position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--ink);padding:3px 11px;border-radius:50px;font-size:0.62rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 3px 10px rgba(0,0,0,0.4)}
+.card-body{padding:15px;position:relative;z-index:1}
+.card-title{font-family:'Noto Serif Malayalam',serif;font-size:0.97rem;color:var(--text);font-weight:700;line-height:1.5;margin-bottom:7px}
+.card-summary{color:var(--text-sub);font-size:0.82rem;line-height:1.7;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.card-date{font-size:0.7rem;color:var(--text-faint);font-weight:600}
+.card-read-more{color:var(--gold);font-size:0.76rem;font-weight:700}
+.card-share-row{padding:8px 0 2px;border-top:1px solid rgba(255,255,255,0.06);margin-top:6px}
+.card-share-btn{background:transparent;border:1px solid rgba(245,200,66,0.3);color:var(--gold);padding:5px 14px;border-radius:50px;font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.2s}
+.card-share-btn:active{background:rgba(245,200,66,0.12)}
+
+/* HORIZONTAL STRIP */
+.news-strip-wrap{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.news-strip-wrap::-webkit-scrollbar{height:3px}
+.news-strip-wrap::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.news-strip{display:flex;gap:14px;width:max-content;padding:4px 2px}
+.strip-card{width:185px;flex-shrink:0;background:var(--g-bg);backdrop-filter:blur(12px);border:1px solid var(--g-border);border-radius:var(--r-sm);overflow:hidden;cursor:pointer;transition:all 0.25s;-webkit-backdrop-filter:blur(12px)}
+.strip-card:active{transform:scale(0.97)}
+.strip-card img{width:100%;height:115px;object-fit:cover;display:block}
+.strip-card-body{padding:10px}
+.strip-card-title{font-family:'Noto Serif Malayalam',serif;font-size:0.8rem;color:var(--text);font-weight:600;line-height:1.45;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.strip-card-cat{font-size:0.64rem;color:var(--gold);font-weight:700;letter-spacing:0.6px;text-transform:uppercase}
+
+/* VIDEO GRID */
+.video-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.video-card{background:var(--g-bg);backdrop-filter:blur(12px);border:1px solid var(--g-border);border-radius:var(--r-md);overflow:hidden;transition:all 0.3s;box-shadow:var(--g-shadow);-webkit-backdrop-filter:blur(12px)}
+.video-thumb-wrap{position:relative;width:100%;padding-top:56.25%;overflow:hidden}
+.video-iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-info{padding:12px 14px}
+.video-title{font-family:'Noto Serif Malayalam',serif;font-size:0.88rem;color:var(--text);font-weight:600;line-height:1.45;margin-bottom:4px}
+.video-meta{font-size:0.7rem;color:var(--text-faint)}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery-item{position:relative;border-radius:var(--r-sm);overflow:hidden;aspect-ratio:1;background:var(--surface)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent);color:#fff;font-size:0.72rem;opacity:0;transition:opacity 0.25s}
+.gallery-item:hover .gallery-caption{opacity:1}
+.gallery-empty{color:var(--text-faint);padding:40px;text-align:center;grid-column:1/-1}
+
+/* CONTACT */
+.contact-layout{display:flex;flex-direction:column;gap:16px}
+.contact-info-box,.contact-map-box{padding:20px;border-radius:var(--r-md)}
+.contact-info-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.contact-info-icon{font-size:1.25rem;flex-shrink:0;margin-top:2px}
+.contact-info-label{font-size:0.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:2px}
+.contact-info-val{font-size:0.88rem;color:var(--text);line-height:1.55}
+.contact-map-wrap iframe{width:100%;height:240px;border:none;border-radius:var(--r-sm)}
+
+/* SIDEBAR — below content on mobile */
+.sidebar{display:flex;flex-direction:column;gap:18px}
+
+/* AD BOX */
+.ad-fixed-box{background:var(--g-bg-md);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--g-border-hi);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--g-shadow-lg)}
+.ad-fixed-label-tag{background:linear-gradient(90deg,rgba(245,200,66,0.12),rgba(245,200,66,0.04));border-bottom:1px solid rgba(245,200,66,0.2);color:var(--gold-lt);font-size:0.6rem;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;padding:7px 16px;text-align:center}
+.ad-slides-wrap{position:relative;min-height:180px}
+.ad-slide{display:none}
+.ad-slide.active{display:block;animation:adSlideIn 0.4s ease}
+@keyframes adSlideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.ad-block{padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ad-icon{font-size:2.2rem}
+.ad-name{color:#fff;font-size:0.95rem;font-weight:800;line-height:1.3;text-shadow:0 2px 6px rgba(0,0,0,0.5)}
+.ad-desc{color:rgba(255,255,255,0.78);font-size:0.78rem;line-height:1.6}
+.ad-cta-btn{display:inline-block;margin-top:4px;background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.35);backdrop-filter:blur(8px);color:#fff;padding:8px 20px;border-radius:50px;font-size:0.72rem;font-weight:700;text-decoration:none;cursor:pointer;transition:all 0.22s}
+.ad-dot-row{display:flex;justify-content:center;gap:7px;padding:10px;background:rgba(0,0,0,0.2)}
+.ad-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.3s}
+.ad-dot.active{background:var(--gold);width:20px;border-radius:3px}
+
+/* PICTURE SLIDESHOW */
+.ad-picture-slideshow{background:var(--g-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--g-border-hi);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--g-shadow-lg)}
+.ad-slideshow-header{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:rgba(245,200,66,0.07);border-bottom:1px solid rgba(245,200,66,0.12)}
+.ad-slideshow-label{color:var(--gold-lt);font-size:0.6rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.ad-slideshow-controls{display:flex;gap:5px}
+.slideshow-ctrl-btn{width:24px;height:24px;border-radius:50%;background:var(--g-bg-md);border:1px solid var(--g-border);color:var(--gold-lt);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ad-slideshow-track-wrap{overflow:hidden;position:relative;height:175px}
+.ad-slideshow-track{display:flex;height:100%;transition:transform 0.5s var(--ease)}
+.ad-slideshow-slide{min-width:100%;height:100%;position:relative;flex-shrink:0}
+.ad-slideshow-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.ad-slideshow-slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%);display:flex;align-items:flex-end;padding:12px}
+.ad-slideshow-slide-caption{color:#fff;font-size:0.74rem;font-weight:600;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,0.8)}
+.ad-slideshow-dots{display:flex;justify-content:center;gap:6px;padding:9px;background:rgba(0,0,0,0.18)}
+.ad-slideshow-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.22);cursor:pointer;transition:all 0.3s}
+.ad-slideshow-dot.active{background:var(--gold);width:18px;border-radius:3px}
+
+/* QUOTE CARDS */
+.quote-card{background:var(--surface);border:1px solid var(--g-border);border-radius:var(--r-md);padding:22px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--neu-shadow)}
+.quote-card::before{content:'"';position:absolute;top:-8px;left:6px;font-size:6rem;color:rgba(245,200,66,0.04);font-family:'Cormorant Garamond',serif;line-height:1}
+.quote-cross{font-size:1.4rem;color:var(--gold);margin-bottom:10px}
+.quote-text{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-sub);font-size:0.9rem;line-height:1.7;margin-bottom:10px}
+.quote-ref{color:var(--gold);font-size:0.74rem;font-weight:700;letter-spacing:0.8px}
+
+/* ===== FOOTER ===== */
+.site-footer{background:rgba(5,8,16,0.95);border-top:1px solid var(--g-border);text-align:center;padding:36px 20px calc(36px + var(--safe-bottom));backdrop-filter:blur(16px)}
+body.theme-white .site-footer{background:rgba(225,235,248,0.97)}
+.footer-cross{font-size:2rem;color:var(--gold);margin-bottom:10px}
+.footer-title{font-family:'Noto Serif Malayalam',serif;font-size:1.25rem;color:var(--text);margin-bottom:6px}
+.footer-sub{color:var(--text-dim);font-size:0.8rem;margin-bottom:14px}
+.footer-contact-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:14px;font-size:0.76rem;color:var(--text-dim)}
+.footer-contact-item{display:flex;align-items:center;gap:5px}
+.footer-copy{color:var(--text-faint);font-size:0.7rem}
+
+/* Admin link in footer */
+.footer-admin-link{margin-top:24px;padding-top:20px;border-top:1px solid var(--g-border)}
+.footer-admin-btn{background:transparent;border:1px solid var(--g-border);color:var(--text-faint);padding:8px 20px;border-radius:50px;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;gap:6px}
+.footer-admin-btn:hover,.footer-admin-btn:active{background:var(--g-bg);color:var(--text-dim);border-color:var(--g-border-hi)}
+
+/* ===== NEWS FULL PAGE ===== */
+.news-full-img-wrap{position:relative;overflow:hidden}
+.news-full-img{width:100%;height:230px;object-fit:cover;display:block}
+.detail-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,16,0.85) 0%,transparent 50%)}
+.full-detail-title{position:absolute;bottom:0;left:0;right:0;padding:20px 18px 16px;color:var(--text);font-family:'Noto Serif Malayalam',serif;font-size:1.25rem;line-height:1.4;text-shadow:0 2px 8px rgba(0,0,0,0.6)}
+.news-full-body{background:var(--g-bg);backdrop-filter:blur(14px);border:1px solid var(--g-border);border-top:none;border-radius:0 0 var(--r-md) var(--r-md);padding:20px 18px;box-shadow:var(--g-shadow);-webkit-backdrop-filter:blur(14px)}
+.detail-meta{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.detail-category{background:rgba(245,200,66,0.12);color:var(--gold-lt);padding:4px 12px;border-radius:50px;font-size:0.68rem;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;border:1px solid rgba(245,200,66,0.28)}
+.detail-date{color:var(--text-faint);font-size:0.76rem}
+.detail-content{font-family:'Noto Serif Malayalam',serif;font-size:0.97rem;line-height:2;color:var(--text-sub)}
+.news-full-actions{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:center}
+.share-big-btn{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--ink);border:none;padding:13px 34px;border-radius:50px;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.3s;box-shadow:0 4px 14px rgba(0,0,0,0.3)}
+.news-detail-ad-col{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;padding:16px 0}
+.ad-side-item{border-radius:var(--r-sm);padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid rgba(255,255,255,0.09);flex:1;min-width:150px}
+
+/* FULL PAGE SHARED */
+.full-page{min-height:100vh;background:var(--ink);display:flex;flex-direction:column}
+.full-page-header{background:rgba(5,8,16,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--g-border);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,0.4);-webkit-backdrop-filter:blur(20px)}
+body.theme-white .full-page-header{background:rgba(240,244,248,0.96)}
+.full-page-logo{font-family:'Noto Serif Malayalam',serif;color:var(--gold-lt);font-size:0.9rem;letter-spacing:1.5px}
+.back-btn{background:var(--g-bg);color:var(--text);border:1px solid var(--g-border);padding:7px 15px;border-radius:50px;font-size:0.82rem;cursor:pointer;transition:all 0.22s;font-weight:600}
+.share-btn-header{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--ink);border:none;padding:7px 15px;border-radius:50px;font-size:0.78rem;font-weight:700;cursor:pointer}
+.news-detail-wrap{padding:0 0 80px}
+
+/* ===== ADMIN PANEL ===== */
+.admin-full-header{background:rgba(5,8,16,0.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--g-border);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;z-index:50}
+body.theme-white .admin-full-header{background:rgba(240,244,248,0.97)}
+.admin-full-title{font-family:'Noto Serif Malayalam',serif;color:var(--gold-lt);font-size:0.95rem;letter-spacing:1px}
+.admin-logout{background:var(--g-bg);color:var(--text-dim);border:1px solid var(--g-border);padding:6px 14px;border-radius:50px;cursor:pointer;font-size:0.78rem;font-weight:700}
+.admin-layout{display:flex;flex-direction:column;min-height:calc(100vh - 52px)}
+.admin-sidenav{background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.07);padding:10px 12px;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.theme-white .admin-sidenav{background:rgba(240,244,248,0.5)}
+.admin-nav-btn{background:transparent;color:var(--text-dim);border:none;padding:8px 14px;border-radius:50px;text-align:center;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.22s;white-space:nowrap;flex-shrink:0}
+.admin-nav-btn:active,.admin-nav-btn.active{background:rgba(245,200,66,0.14);color:var(--gold-lt)}
+.admin-tab-content{padding:18px 14px 80px;overflow-y:auto;flex:1}
+.admin-tab{display:block}
+.admin-tab.hidden{display:none}
+.tab-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--text);font-weight:700;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.tab-sub-title{font-size:1rem;color:var(--text);font-weight:700;margin:22px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.tab-desc{color:var(--text-dim);font-size:0.82rem;margin-bottom:14px;line-height:1.6}
+.admin-form-card{background:var(--g-bg);border:1px solid var(--g-border);border-radius:var(--r-md);padding:18px;box-shadow:3px 3px 10px rgba(0,0,0,0.35)}
+body.theme-white .admin-form-card{background:rgba(255,255,255,0.75)}
+.form-card-title{font-size:0.95rem;color:var(--text);font-weight:700;margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-group label{font-size:0.7rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.6px}
+.form-group input,.form-group textarea,.form-group select{padding:10px 12px;background:rgba(255,255,255,0.05);border:1px solid var(--g-border);border-radius:var(--r-sm);font-size:0.86rem;font-family:inherit;color:var(--text);outline:none;transition:border-color 0.25s;resize:vertical;-webkit-appearance:none}
+body.theme-white .form-group input,body.theme-white .form-group textarea,body.theme-white .form-group select{background:rgba(255,255,255,0.85);border-color:rgba(0,0,0,0.14);color:#0d1b36}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,200,66,0.12)}
+.form-group select option{background:var(--deep);color:var(--text)}
+.form-group input[type="color"]{padding:4px 5px;height:42px;cursor:pointer}
+.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-btn-add{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--ink);border:none;padding:11px 26px;border-radius:var(--r-sm);font-size:0.88rem;font-weight:800;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.admin-btn-add:active{transform:scale(0.97)}
+.admin-btn-cancel{background:transparent;border:2px solid rgba(255,100,100,0.35);color:#ff7070;padding:10px 22px;border-radius:50px;font-size:0.84rem;font-weight:700;cursor:pointer}
+.admin-btn-danger{background:rgba(255,80,80,0.08);border:1px solid rgba(255,80,80,0.28);color:#ff7070;padding:6px 12px;border-radius:6px;font-size:0.74rem;font-weight:700;cursor:pointer}
+.admin-btn-secondary{background:rgba(79,195,247,0.1);border:1px solid rgba(79,195,247,0.28);color:var(--sky-lt);padding:6px 12px;border-radius:6px;font-size:0.74rem;font-weight:600;cursor:pointer}
+.admin-news-list{display:flex;flex-direction:column;gap:10px}
+.admin-news-item{background:var(--g-bg);border:1px solid var(--g-border);border-radius:var(--r-sm);padding:12px;display:flex;align-items:center;gap:10px}
+.admin-news-thumb{width:50px;height:50px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.admin-news-info{flex:1;min-width:0}
+.admin-news-title{font-family:'Noto Serif Malayalam',serif;font-size:0.84rem;color:var(--text);font-weight:600;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-news-cat{font-size:0.68rem;color:var(--gold);font-weight:700}
+.admin-news-actions{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.admin-list-item{background:var(--g-bg);border:1px solid var(--g-border);border-radius:var(--r-sm);padding:12px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.admin-list-label{color:var(--text);font-size:0.85rem;font-weight:600}
+.admin-list-sub{font-size:0.7rem;color:var(--text-dim);margin-top:2px}
+.gallery-admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery-admin-item{position:relative;border-radius:var(--r-sm);overflow:hidden;aspect-ratio:1}
+.gallery-admin-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-admin-del{position:absolute;top:4px;right:4px;background:rgba(220,38,38,0.88);color:white;border:none;width:26px;height:26px;border-radius:50%;font-size:0.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.theme-swatch{padding:9px 6px;border-radius:9px;cursor:pointer;text-align:center;font-size:0.68rem;font-weight:700;transition:all 0.22s;border:2px solid transparent;color:#fff}
+.theme-swatch.selected{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,0.3)}
+.image-upload-area{border:2px dashed rgba(245,200,66,0.28);border-radius:var(--r-sm);background:rgba(245,200,66,0.02);overflow:hidden;position:relative}
+.upload-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:28px 14px;cursor:pointer;color:var(--text-dim);font-size:0.84rem}
+.upload-icon{font-size:2rem}
+.upload-hint{font-size:0.7rem;color:var(--text-faint)}
+.image-preview{width:100%;max-height:180px;object-fit:cover;display:block}
+.remove-image-btn{width:100%;padding:8px;background:rgba(220,38,38,0.72);color:white;border:none;font-size:0.8rem;font-weight:600;cursor:pointer}
+
+/* ===== LOGIN MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,8,16,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2000;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.login-card{background:rgba(14,20,42,0.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--g-border-hi);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:32px 24px calc(28px + var(--safe-bottom));width:100%;max-width:480px;text-align:center;box-shadow:0 -20px 60px rgba(0,0,0,0.55);transform:translateY(100%);transition:transform 0.4s var(--spring);border-top:3px solid var(--gold);position:relative;overflow:hidden}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,66,0.5),transparent)}
+body.theme-white .login-card{background:rgba(255,255,255,0.98)}
+.modal-overlay.active .login-card{transform:translateY(0)}
+.login-cross{font-size:2.2rem;color:var(--gold);margin-bottom:10px}
+.login-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--text);margin-bottom:4px}
+.login-subtitle{color:var(--text-dim);font-size:0.8rem;margin-bottom:24px;font-family:'Noto Serif Malayalam',serif}
+.input-group{text-align:left;margin-bottom:14px}
+.input-group label{display:block;font-size:0.72rem;font-weight:700;color:var(--text-dim);margin-bottom:5px;letter-spacing:0.6px;text-transform:uppercase}
+.input-group input{width:100%;padding:12px 14px;background:rgba(255,255,255,0.05);border:1px solid var(--g-border);border-radius:var(--r-sm);font-size:0.95rem;color:var(--text);outline:none;transition:border-color 0.25s;-webkit-appearance:none}
+body.theme-white .input-group input{background:rgba(255,255,255,0.9);color:#0d1b36}
+.input-group input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,200,66,0.10)}
+.login-error{color:#ff6b6b;font-size:0.8rem;margin-bottom:10px;min-height:16px}
+.login-submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--ink);border:none;border-radius:var(--r-sm);font-size:0.97rem;font-weight:800;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,0.3)}
+.login-cancel-btn{width:100%;padding:11px;background:transparent;color:var(--text-dim);border:1px solid var(--g-border);border-radius:var(--r-sm);font-size:0.85rem;cursor:pointer}
+
+/* MISC */
+.empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-faint)}
+.empty-cross{font-size:2.5rem;display:block;margin-bottom:14px;opacity:0.2}
+.toast{position:fixed;bottom:calc(24px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:rgba(14,20,42,0.97);backdrop-filter:blur(14px);border:1px solid var(--g-border-hi);color:var(--text);padding:12px 24px;border-radius:50px;font-size:0.84rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.5);z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-overflow:ellipsis;overflow:hidden}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+:root{--sky-lt:#81d4fa}
+body.theme-white{--sky-lt:#0284c7}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.news-card:nth-child(1){animation-delay:.04s}.news-card:nth-child(2){animation-delay:.1s}.news-card:nth-child(3){animation-delay:.16s}.news-card:nth-child(4){animation-delay:.22s}.news-card:nth-child(5){animation-delay:.28s}
+
+/* ===== DESKTOP ENHANCEMENTS (≥768px) ===== */
+@media(min-width:768px){
+  .site-subtitle{display:block}
+  .site-title{font-size:1.55rem}
+  .header-top{padding:12px 28px}
+  .menu-btn{display:none}
+  /* Desktop nav: horizontal bar */
+  .nav-drawer{position:static;pointer-events:all}
+  .nav-drawer-backdrop{display:none}
+  .main-nav{position:static;left:auto;width:auto;max-width:none;height:auto;background:transparent;border-right:none;padding:0;flex-direction:row;box-shadow:none;flex-wrap:wrap;justify-content:center;gap:2px;padding:8px 28px;border-top:1px solid var(--g-border)}
+  .nav-header{display:none}
+  .nav-links{padding:0;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px;overflow:visible}
+  .nav-link{padding:7px 16px;border-radius:50px;font-size:0.82rem;width:auto;margin-bottom:0}
+  .hero{min-height:380px}
+  .hero-title{font-size:2.2rem}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .news-card:first-child{grid-column:1/-1}
+  .news-card:first-child .card-img{height:260px}
+  .card-img{height:185px}
+  .video-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-layout{flex-direction:row}
+  .contact-info-box,.contact-map-box{flex:1}
+  .section-page{flex-direction:row;align-items:start;gap:32px}
+  .content-area{flex:1;min-width:0}
+  .sidebar{width:300px;flex-shrink:0;position:sticky;top:80px}
+  .main-content{padding:32px 24px 80px}
+  .form-row{grid-template-columns:1fr 1fr}
+  .theme-grid{grid-template-columns:repeat(5,1fr)}
+  .gallery-admin-grid{grid-template-columns:repeat(4,1fr)}
+  .news-detail-layout{display:grid;grid-template-columns:1fr 260px;gap:24px;padding:24px 24px 80px;max-width:1100px;margin:0 auto}
+  .news-full-img{height:340px}
+  .full-detail-title{font-size:1.6rem}
+  .admin-layout{flex-direction:row}
+  .admin-sidenav{flex-direction:column;width:200px;flex-shrink:0;border-bottom:none;border-right:1px solid rgba(255,255,255,0.07);padding:18px 10px;overflow-x:visible}
+  .admin-nav-btn{padding:10px 14px;border-radius:var(--r-sm);text-align:left;white-space:normal}
+  .admin-tab-content{padding:26px 28px 60px}
+  .login-card{border-radius:var(--r-xl);padding:44px 36px;align-self:center}
+  .modal-overlay{align-items:center}
+}
+@media(min-width:1100px){
+  .main-content{padding:40px 32px 80px;max-width:1200px}
+  .hero-title{font-size:2.6rem}
+  .sidebar{width:320px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+</div>
+
+<!-- ======= HOME PAGE ======= -->
+<div id="homePage">
+
+  <!-- ROLLING AD BAR -->
+  <div class="ad-rolling-bar" id="rollingAdBar">
+    <div class="ad-rolling-label">AD</div>
+    <div class="ad-rolling-track"><div class="ad-rolling-content" id="rollingAdContent">Loading...</div></div>
+  </div>
+
+  <header class="site-header" id="mainHeader">
+    <div class="header-top">
+      <div class="header-logo-area" id="headerLogoArea">
+        <div class="cross-emblem">✝</div>
+      </div>
+      <div class="header-text">
+        <h1 class="site-title" id="siteTitle">SJBC MANIVILA</h1>
+        <p class="site-subtitle" id="siteSubtitle">Church News Portal</p>
+      </div>
+      <!-- Hamburger for mobile -->
+      <button class="menu-btn" id="menuBtn" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Nav Drawer (mobile slide-in, desktop top bar) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-drawer-backdrop" onclick="closeNav()"></div>
+      <nav class="main-nav">
+        <div class="nav-header">
+          <span class="nav-brand">✝ SJBC MANIVILA</span>
+          <button class="nav-close-btn" onclick="closeNav()">✕</button>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link active" onclick="showSection('home');closeNav();return false;"><span class="nav-icon">🏠</span>Home</a>
+          <a href="#" class="nav-link" onclick="showSection('parish');closeNav();return false;"><span class="nav-icon">⛪</span>Parish News</a>
+          <a href="#" class="nav-link" onclick="showSection('events');closeNav();return false;"><span class="nav-icon">📅</span>Events</a>
+          <a href="#" class="nav-link" onclick="showSection('announcements');closeNav();return false;"><span class="nav-icon">📢</span>Announcements</a>
+          <a href="#" class="nav-link" onclick="showSection('videos');closeNav();return false;"><span class="nav-icon">📺</span>Videos</a>
+          <a href="#" class="nav-link" onclick="showSection('gallery');closeNav();return false;"><span class="nav-icon">🖼</span>Gallery</a>
+          <a href="#" class="nav-link" onclick="showSection('contact');closeNav();return false;"><span class="nav-icon">📞</span>Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="heroSection">
+    <div class="hero-overlay"></div>
+    <div class="hero-bg-img" id="heroBgImg"></div>
+    <div class="hero-content">
+      <div class="hero-logo-wrap" id="heroLogoWrap">
+        <img id="heroLogoImg" src="" alt="Church Logo" class="hero-logo-img"/>
+      </div>
+      <div class="hero-cross" id="heroCrossIcon">✝</div>
+      <h2 class="hero-title" id="heroTitle">ദൈവ വചനം — ജീവന്റെ വഴി</h2>
+      <p class="hero-subtitle" id="heroSubtitle">The Word of God — The Way of Life</p>
+      <div class="hero-divider"></div>
+      <p class="hero-verse" id="heroVerse">"കർത്താവ് എന്റെ ആട്ടിടയൻ; എനിക്ക് ഒന്നിനും കുറവില്ല"</p>
+    </div>
+  </section>
+
+  <!-- TICKERS -->
+  <div class="scripture-ticker">
+    <div class="ticker-label">✝ വചനം</div>
+    <div class="ticker-track"><div class="ticker-content" id="tickerContent">Loading...</div></div>
+  </div>
+  <div class="news-ticker-bar">
+    <div class="news-ticker-label">📢 Latest</div>
+    <div class="news-ticker-track"><div class="news-ticker-inner" id="newsTickerContent">Loading...</div></div>
+  </div>
+
+  <main class="main-content" id="mainContentArea">
+    <!-- HOME SECTION -->
+    <div id="sec-home" class="section-page">
+      <div class="content-area">
+        <section class="section-featured">
+          <div class="section-header">
+            <h2 class="section-title">Featured News <span>പ്രധാന വാർത്ത</span></h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="news-grid" id="newsGrid"></div>
+        </section>
+        <section style="margin-top:36px;">
+          <div class="section-header">
+            <h2 class="section-title">All News <span>എല്ലാ വാർത്തകളും</span></h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="news-strip-wrap"><div class="news-strip" id="newsStrip"></div></div>
+        </section>
+        <section id="section-videos" style="margin-top:36px;">
+          <div class="section-header">
+            <h2 class="section-title">📺 Videos <span>ദൈവ സന്ദേശം</span></h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="video-grid" id="videoGridHome"></div>
+        </section>
+      </div>
+      <aside class="sidebar">
+        <div class="ad-fixed-box">
+          <div class="ad-fixed-label-tag">Advertisement</div>
+          <div class="ad-slides-wrap" id="adSlidesWrap"></div>
+          <div class="ad-dot-row" id="adDots"></div>
+        </div>
+        <div class="ad-picture-slideshow" id="pictureSlideshowBox">
+          <div class="ad-slideshow-header">
+            <span class="ad-slideshow-label">📸 Photo Gallery</span>
+            <div class="ad-slideshow-controls">
+              <button class="slideshow-ctrl-btn" onclick="slideshowPrev()">‹</button>
+              <button class="slideshow-ctrl-btn" onclick="slideshowNext()">›</button>
+            </div>
+          </div>
+          <div class="ad-slideshow-track-wrap">
+            <div class="ad-slideshow-track" id="slideshowTrack">
+              <div class="ad-slideshow-slide"><img src="https://images.unsplash.com/photo-1519491050282-cf00c82424b4?w=600&auto=format&fit=crop&q=80" alt="Church"/><div class="ad-slideshow-slide-overlay"><span class="ad-slideshow-slide-caption">Easter Celebration 2025</span></div></div>
+              <div class="ad-slideshow-slide"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&auto=format&fit=crop&q=80" alt="Youth"/><div class="ad-slideshow-slide-overlay"><span class="ad-slideshow-slide-caption">Youth Camp Highlights</span></div></div>
+              <div class="ad-slideshow-slide"><img src="https://images.unsplash.com/photo-1502767089517-b7983f3eca50?w=600&auto=format&fit=crop&q=80" alt="Prayer"/><div class="ad-slideshow-slide-overlay"><span class="ad-slideshow-slide-caption">Prayer & Worship</span></div></div>
+              <div class="ad-slideshow-slide"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&auto=format&fit=crop&q=80" alt="Bible"/><div class="ad-slideshow-slide-overlay"><span class="ad-slideshow-slide-caption">Bible Study Session</span></div></div>
+            </div>
+          </div>
+          <div class="ad-slideshow-dots" id="slideshowDots">
+            <span class="ad-slideshow-dot active" onclick="goSlideshow(0)"></span>
+            <span class="ad-slideshow-dot" onclick="goSlideshow(1)"></span>
+            <span class="ad-slideshow-dot" onclick="goSlideshow(2)"></span>
+            <span class="ad-slideshow-dot" onclick="goSlideshow(3)"></span>
+          </div>
+        </div>
+        <div class="quote-card" id="bibleQuote1">
+          <div class="quote-cross">✝</div>
+          <p class="quote-text" id="bq1text">"For God so loved the world..."</p>
+          <span class="quote-ref" id="bq1ref">John 3:16</span>
+        </div>
+        <div class="quote-card" id="bibleQuote2">
+          <div class="quote-cross">✝</div>
+          <p class="quote-text" id="bq2text">"I can do all things through Christ..."</p>
+          <span class="quote-ref" id="bq2ref">Philippians 4:13</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- PARISH NEWS -->
+    <div id="sec-parish" class="section-page hidden"><div class="full-section-content"><div class="section-header"><h2 class="section-title">Parish News <span>ഇടവക വാർത്ത</span></h2><div class="section-line"></div></div><div class="news-grid" id="parishGrid"></div></div></div>
+    <!-- EVENTS -->
+    <div id="sec-events" class="section-page hidden"><div class="full-section-content"><div class="section-header"><h2 class="section-title">Events <span>പരിപാടികൾ</span></h2><div class="section-line"></div></div><div class="news-grid" id="eventsGrid"></div></div></div>
+    <!-- ANNOUNCEMENTS -->
+    <div id="sec-announcements" class="section-page hidden"><div class="full-section-content"><div class="section-header"><h2 class="section-title">Announcements <span>അറിയിപ്പുകൾ</span></h2><div class="section-line"></div></div><div class="news-grid" id="announcementsGrid"></div></div></div>
+    <!-- VIDEOS -->
+    <div id="sec-videos" class="section-page hidden"><div class="full-section-content"><div class="section-header"><h2 class="section-title">📺 Video Messages <span>ദൈവ സന്ദേശം</span></h2><div class="section-line"></div></div><div class="video-grid" id="videoGridFull"></div></div></div>
+    <!-- GALLERY -->
+    <div id="sec-gallery" class="section-page hidden"><div class="full-section-content"><div class="section-header"><h2 class="section-title">Gallery <span>ഗ്യാലറി</span></h2><div class="section-line"></div></div><div class="gallery-grid" id="galleryGrid"><div class="gallery-empty">No photos yet. Add them via Admin → Gallery.</div></div></div></div>
+    <!-- CONTACT -->
+    <div id="sec-contact" class="section-page hidden"><div class="full-section-content"><div class="section-header"><h2 class="section-title">Contact <span>ബന്ധപ്പെടുക</span></h2><div class="section-line"></div></div><div class="contact-layout"><div class="contact-info-box glass-card" id="contactInfoBox"></div><div class="contact-map-box glass-card" id="contactMapBox"></div></div></div></div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-cross">✝</div>
+    <p class="footer-title" id="footerTitle">SJBC MANIVILA</p>
+    <p class="footer-sub" id="footerSub">Sharing the Good News • സുവിശേഷം പങ്കുവയ്ക്കുന്നു</p>
+    <div class="footer-contact-strip" id="footerContactStrip"></div>
+    <p class="footer-copy" id="footerCopy">© 2025 SJBC MANIVILA. Built with faith & love. 🙏</p>
+    <!-- Admin login at bottom of footer -->
+    <div class="footer-admin-link">
+      <button class="footer-admin-btn" onclick="openLogin()">🔐 Admin Login</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ======= NEWS FULL PAGE ======= -->
+<div id="newsFullPage" class="full-page hidden">
+  <div class="full-page-header">
+    <button class="back-btn" onclick="closeNewsFullPage()">← Back</button>
+    <span class="full-page-logo" id="newsPageLogo">✝ SJBC MANIVILA</span>
+    <button class="share-btn-header" onclick="shareCurrentNews()">🔗 Share</button>
+  </div>
+  <div class="news-detail-wrap">
+    <div class="news-detail-layout">
+      <div class="news-detail-main">
+        <div class="news-full-img-wrap">
+          <img src="" alt="" id="fullDetailImg" class="news-full-img"/>
+          <div class="detail-img-overlay"></div>
+          <h1 class="full-detail-title" id="fullDetailTitle"></h1>
+        </div>
+        <div class="news-full-body">
+          <div class="detail-meta">
+            <span class="detail-category" id="fullDetailCategory"></span>
+            <span class="detail-date" id="fullDetailDate"></span>
+          </div>
+          <div class="detail-content" id="fullDetailContent"></div>
+          <div class="news-full-actions">
+            <button class="share-big-btn" onclick="shareCurrentNews()">🔗 Share this News</button>
+          </div>
+        </div>
+      </div>
+      <aside class="news-detail-ad-col" id="newsDetailAds"></aside>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ADMIN FULL PAGE ======= -->
+<div id="adminFullPage" class="full-page hidden">
+  <div class="admin-full-header">
+    <button class="back-btn" onclick="closeAdminPage()">← Exit</button>
+    <div class="admin-full-title">✝ Admin Panel</div>
+    <button class="admin-logout" onclick="doLogout()">Logout</button>
+  </div>
+  <div class="admin-layout">
+    <nav class="admin-sidenav">
+      <button class="admin-nav-btn active" onclick="openAdminTab('tab-news',this)">📰 News</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-ads',this)">📢 Ads</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-videos',this)">📺 Videos</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-gallery',this)">🖼 Gallery</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-quotes',this)">📖 Quotes</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-appearance',this)">🎨 Theme</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-contact',this)">📞 Contact</button>
+      <button class="admin-nav-btn" onclick="openAdminTab('tab-security',this)">🔐 Security</button>
+    </nav>
+
+    <div class="admin-tab-content">
+
+      <!-- NEWS TAB -->
+      <div id="tab-news" class="admin-tab">
+        <h2 class="tab-title">📰 Manage News</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title" id="newFormTitle">➕ Add News</h3>
+          <input type="hidden" id="editingId"/>
+          <div class="form-row">
+            <div class="form-group"><label>Title</label><input type="text" id="newTitle" placeholder="News title..."/></div>
+            <div class="form-group"><label>Category</label>
+              <select id="newCategory">
+                <option value="Parish News">Parish News</option>
+                <option value="Events">Events</option>
+                <option value="Announcement">Announcement</option>
+                <option value="Youth">Youth</option>
+                <option value="Mission">Mission</option>
+                <option value="Prayer">Prayer</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Image</label>
+            <div class="image-upload-area">
+              <input type="file" id="newImageFile" accept="image/*" onchange="handleImageUpload(event,'newImageData','imagePreview','uploadPlaceholder','removeImageBtn')" style="display:none"/>
+              <div class="upload-placeholder" id="uploadPlaceholder" onclick="document.getElementById('newImageFile').click()"><span class="upload-icon">📷</span><span>Tap to upload image</span><span class="upload-hint">JPG, PNG, GIF</span></div>
+              <img id="imagePreview" class="image-preview hidden" alt="Preview"/>
+              <button class="remove-image-btn hidden" id="removeImageBtn" onclick="removeImageField('newImageData','newImageFile','imagePreview','uploadPlaceholder','removeImageBtn')">✕ Remove</button>
+            </div>
+            <input type="hidden" id="newImageData"/>
+          </div>
+          <div class="form-group"><label>Short Summary</label><textarea id="newSummary" rows="2" placeholder="Brief summary for card view..."></textarea></div>
+          <div class="form-group"><label>Full Content</label><textarea id="newContent" rows="5" placeholder="Full news content..."></textarea></div>
+          <div class="form-actions">
+            <button class="admin-btn-add" id="publishBtn" onclick="saveNewsForm()">✝ Publish</button>
+            <button class="admin-btn-cancel hidden" id="cancelEditBtn" onclick="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+        <h3 class="tab-sub-title">Existing News</h3>
+        <div class="admin-news-list" id="adminNewsList"></div>
+      </div>
+
+      <!-- ADS TAB -->
+      <div id="tab-ads" class="admin-tab hidden">
+        <h2 class="tab-title">📢 Advertisements</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">Rolling Bar Text</h3>
+          <div class="form-group"><label>Rolling Ad Text (separate with |)</label><textarea id="rollingAdText" rows="3" placeholder="🏪 John's Shop | 📚 Tuition Centre | ✈️ Pilgrimage Tours"></textarea></div>
+          <button class="admin-btn-add" onclick="saveRollingAd()">💾 Save Rolling Ad</button>
+        </div>
+        <div class="admin-form-card" style="margin-top:18px;">
+          <h3 class="form-card-title">➕ Add Sidebar Ad</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Ad Title</label><input type="text" id="adTitle" placeholder="Business name..."/></div>
+            <div class="form-group"><label>Description</label><input type="text" id="adSubtitle" placeholder="Tagline or contact..."/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Icon (emoji)</label><input type="text" id="adIcon" placeholder="🏪" maxlength="4"/></div>
+            <div class="form-group"><label>CTA Button</label><input type="text" id="adCta" placeholder="Visit Now →"/></div>
+          </div>
+          <div class="form-group">
+  <label>Background Image (optional — overrides gradient)</label>
+  <div class="image-upload-area">
+    <input type="file" id="adImgFile" accept="image/*"
+      onchange="handleImageUpload(event,'adImgData','adImgPreview','adImgPlaceholder','adImgRemoveBtn')"
+      style="display:none"/>
+    <div class="upload-placeholder" id="adImgPlaceholder"
+      onclick="document.getElementById('adImgFile').click()">
+      <span class="upload-icon">🖼</span>
+      <span>Upload ad background image</span>
+      <span class="upload-hint">JPG, PNG — will be used as background</span>
+    </div>
+    <img id="adImgPreview" class="image-preview hidden" alt=""/>
+    <button class="remove-image-btn hidden" id="adImgRemoveBtn"
+      onclick="removeImageField('adImgData','adImgFile','adImgPreview','adImgPlaceholder','adImgRemoveBtn')">
+      ✕ Remove
+    </button>
+  </div>
+  <input type="hidden" id="adImgData"/>
+</div>
+<div class="form-group">
+  <label>Background Gradient (CSS) — used if no image</label>
+  <input type="text" id="adBg" placeholder="linear-gradient(135deg,#0d1b2a,#1b4332)"/>
+</div>
+          <button class="admin-btn-add" onclick="addSidebarAd()">➕ Add Ad</button>
+        </div>
+        <h3 class="tab-sub-title">Current Sidebar Ads</h3>
+        <div id="adminAdsList"></div>
+      </div>
+
+      <!-- VIDEOS TAB -->
+      <div id="tab-videos" class="admin-tab hidden">
+        <h2 class="tab-title">📺 YouTube Videos</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">➕ Add Video</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Video Title</label><input type="text" id="vidTitle" placeholder="e.g. Sunday Service April 2025"/></div>
+            <div class="form-group"><label>Date</label><input type="text" id="vidDate" placeholder="April 20, 2025"/></div>
+          </div>
+          <div class="form-group"><label>YouTube Video ID or URL</label><input type="text" id="vidUrl" placeholder="Paste YouTube URL or video ID"/></div>
+          <button class="admin-btn-add" onclick="addVideo()">➕ Add Video</button>
+        </div>
+        <h3 class="tab-sub-title">Current Videos</h3>
+        <div id="adminVideoList"></div>
+      </div>
+
+      <!-- GALLERY TAB -->
+      <div id="tab-gallery" class="admin-tab hidden">
+        <h2 class="tab-title">🖼 Photo Gallery</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">➕ Add Photo</h3>
+          <div class="form-group"><label>Caption</label><input type="text" id="galleryCaption" placeholder="Photo caption..."/></div>
+          <div class="form-group">
+            <label>Photo</label>
+            <div class="image-upload-area">
+              <input type="file" id="galleryFile" accept="image/*" onchange="handleImageUpload(event,'galleryImgData','galleryPreview','galleryPlaceholder','galleryRemoveBtn')" style="display:none"/>
+              <div class="upload-placeholder" id="galleryPlaceholder" onclick="document.getElementById('galleryFile').click()"><span class="upload-icon">📷</span><span>Upload photo</span></div>
+              <img id="galleryPreview" class="image-preview hidden" alt=""/>
+              <button class="remove-image-btn hidden" id="galleryRemoveBtn" onclick="removeImageField('galleryImgData','galleryFile','galleryPreview','galleryPlaceholder','galleryRemoveBtn')">✕ Remove</button>
+            </div>
+            <input type="hidden" id="galleryImgData"/>
+          </div>
+          <button class="admin-btn-add" onclick="addGalleryPhoto()">➕ Add Photo</button>
+        </div>
+        <h3 class="tab-sub-title">Gallery Photos</h3>
+        <div class="gallery-admin-grid" id="galleryAdminGrid"></div>
+      </div>
+
+      <!-- QUOTES TAB -->
+      <div id="tab-quotes" class="admin-tab hidden">
+        <h2 class="tab-title">📖 Bible Quotes & Scripture Ticker</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">Sidebar Quotes</h3>
+          <div class="form-group"><label>Quote 1 Text</label><textarea id="q1text" rows="2"></textarea></div>
+          <div class="form-group"><label>Quote 1 Reference</label><input type="text" id="q1ref" placeholder="John 3:16"/></div>
+          <div class="form-group"><label>Quote 2 Text</label><textarea id="q2text" rows="2"></textarea></div>
+          <div class="form-group"><label>Quote 2 Reference</label><input type="text" id="q2ref" placeholder="Philippians 4:13"/></div>
+          <button class="admin-btn-add" onclick="saveQuotes()">💾 Save Quotes</button>
+        </div>
+        <div class="admin-form-card" style="margin-top:18px;">
+          <h3 class="form-card-title">Scripture Ticker Verses</h3>
+          <p class="tab-desc">One verse per line. Will rotate in the golden ticker bar.</p>
+          <div class="form-group"><textarea id="tickerVerses" rows="6" placeholder='"കർത്താവ് എന്റെ ആട്ടിടയൻ" — Psalm 23:1'></textarea></div>
+          <button class="admin-btn-add" onclick="saveTicker()">💾 Save Ticker</button>
+        </div>
+      </div>
+
+      <!-- APPEARANCE TAB -->
+      <div id="tab-appearance" class="admin-tab hidden">
+        <h2 class="tab-title">🎨 Appearance Settings</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">Page Identity</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Site Title</label><input type="text" id="appSiteTitle" placeholder="SJBC MANIVILA"/></div>
+            <div class="form-group"><label>Site Subtitle</label><input type="text" id="appSiteSubtitle" placeholder="Church News Portal"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Hero Big Title</label><input type="text" id="appHeroTitle" placeholder="ദൈവ വചനം..."/></div>
+            <div class="form-group"><label>Hero Subtitle</label><input type="text" id="appHeroSubtitle" placeholder="The Word of God..."/></div>
+          </div>
+          <div class="form-group"><label>Hero Verse</label><input type="text" id="appHeroVerse" placeholder='"കർത്താവ് എന്റെ ആട്ടിടയൻ..."'/></div>
+          <div class="form-group"><label>Footer Text</label><input type="text" id="appFooterSub" placeholder="Sharing the Good News..."/></div>
+          <button class="admin-btn-add" onclick="saveAppearanceText()">💾 Save Text</button>
+        </div>
+        <div class="admin-form-card" style="margin-top:18px;">
+          <h3 class="form-card-title">Hero Background Image</h3>
+          <div class="image-upload-area">
+            <input type="file" id="heroBgFile" accept="image/*" onchange="handleImageUpload(event,'heroBgData','heroBgPreview','heroBgPlaceholder','heroBgRemoveBtn')" style="display:none"/>
+            <div class="upload-placeholder" id="heroBgPlaceholder" onclick="document.getElementById('heroBgFile').click()"><span class="upload-icon">🌄</span><span>Upload Hero Background</span><span class="upload-hint">Wide/landscape image works best</span></div>
+            <img id="heroBgPreview" class="image-preview hidden" alt=""/>
+            <button class="remove-image-btn hidden" id="heroBgRemoveBtn" onclick="removeHeroBg()">✕ Remove Background</button>
+          </div>
+          <input type="hidden" id="heroBgData"/>
+          <button class="admin-btn-add" style="margin-top:10px;" onclick="saveHeroBg()">💾 Apply Background</button>
+        </div>
+        <div class="admin-form-card" style="margin-top:18px;">
+          <h3 class="form-card-title">Church Logo</h3>
+          <div class="image-upload-area">
+            <input type="file" id="logoFile" accept="image/*" onchange="handleImageUpload(event,'logoData','logoPreview','logoPlaceholder','logoRemoveBtn')" style="display:none"/>
+            <div class="upload-placeholder" id="logoPlaceholder" onclick="document.getElementById('logoFile').click()"><span class="upload-icon">🏛</span><span>Upload Church Logo</span><span class="upload-hint">PNG with transparency recommended</span></div>
+            <img id="logoPreview" class="image-preview hidden" alt=""/>
+            <button class="remove-image-btn hidden" id="logoRemoveBtn" onclick="removeLogo()">✕ Remove Logo</button>
+          </div>
+          <input type="hidden" id="logoData"/>
+          <button class="admin-btn-add" style="margin-top:10px;" onclick="saveLogo()">💾 Apply Logo</button>
+        </div>
+        <div class="admin-form-card" style="margin-top:18px;">
+          <h3 class="form-card-title">Color Theme</h3>
+          <div class="theme-grid" id="themeGrid"></div>
+          <div class="form-row" style="margin-top:16px;">
+            <div class="form-group"><label>Custom Accent Color</label><input type="color" id="customAccent" value="#d4a017"/></div>
+            <div class="form-group"><label>Custom Background</label><input type="color" id="customBg" value="#0b0f1a"/></div>
+          </div>
+          <button class="admin-btn-add" onclick="applyCustomTheme()">🎨 Apply Custom</button>
+        </div>
+      </div>
+
+      <!-- CONTACT TAB -->
+      <div id="tab-contact" class="admin-tab hidden">
+        <h2 class="tab-title">📞 Contact Details</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">Church Contact Information</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Church Name</label><input type="text" id="ctChurchName" placeholder="Church name..."/></div>
+            <div class="form-group"><label>Pastor / Vicar Name</label><input type="text" id="ctPastor" placeholder="Rev. ..."/></div>
+          </div>
+          <div class="form-group"><label>Address</label><textarea id="ctAddress" rows="3" placeholder="Full address..."></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone 1</label><input type="text" id="ctPhone1" placeholder="+91 ..."/></div>
+            <div class="form-group"><label>Phone 2</label><input type="text" id="ctPhone2" placeholder="+91 ..."/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Email</label><input type="email" id="ctEmail" placeholder="church@example.com"/></div>
+            <div class="form-group"><label>Website</label><input type="text" id="ctWebsite" placeholder="https://..."/></div>
+          </div>
+          <div class="form-group"><label>Sunday Service Time</label><input type="text" id="ctServiceTime" placeholder="Sunday 10:00 AM"/></div>
+          <div class="form-group"><label>Google Maps Embed URL (optional)</label><input type="text" id="ctMapUrl" placeholder="Paste Google Maps embed src URL..."/></div>
+          <button class="admin-btn-add" onclick="saveContact()">💾 Save Contact</button>
+        </div>
+      </div>
+
+      <!-- SECURITY TAB -->
+      <div id="tab-security" class="admin-tab hidden">
+        <h2 class="tab-title">🔐 Security</h2>
+        <div class="admin-form-card">
+          <h3 class="form-card-title">Change Admin Password</h3>
+          <div class="form-group"><label>Current Password</label><input type="password" id="secOldPass" placeholder="Current password"/></div>
+          <div class="form-group"><label>New Password</label><input type="password" id="secNewPass" placeholder="New password (min 6 chars)"/></div>
+          <div class="form-group"><label>Confirm New Password</label><input type="password" id="secConfPass" placeholder="Confirm new password"/></div>
+          <div class="form-group"><label>Change Username</label><input type="text" id="secNewUser" placeholder="New username (leave blank to keep)"/></div>
+          <div id="secMsg" style="min-height:18px;font-size:.82rem;margin-bottom:8px;"></div>
+          <button class="admin-btn-add" onclick="changePassword()">🔐 Update Credentials</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL — slides up from bottom -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginOutside(event)">
+  <div class="login-card">
+    <div class="login-cross">✝</div>
+    <h2 class="login-title">Admin Login</h2>
+    <p class="login-subtitle" id="loginChurchName">SJBC MANIVILA</p>
+    <div class="login-form">
+      <div class="input-group"><label>Username</label><input type="text" id="loginUser" placeholder="Username" autocomplete="username"/></div>
+      <div class="input-group"><label>Password</label><input type="password" id="loginPass" placeholder="Password" autocomplete="current-password"/></div>
+      <div class="login-error" id="loginError"></div>
+      <button class="login-submit-btn" onclick="doLogin()">Login ✝</button>
+      <button class="login-cancel-btn" onclick="closeLogin()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     FIREBASE SDK (v9 compat)
+     ══════════════════════════════════════════════════════════ -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<script>
+// ============================================================
+// ✝ SJBC MANIVILA — Firebase CMS
+// News → Firestore (shared across ALL visitors)
+// Settings, Creds → localStorage (admin device only)
+// ============================================================
+
+// ──────────────────────────────────────────────────────────
+// 🔴 REPLACE THESE VALUES WITH YOUR FIREBASE PROJECT CONFIG
+// ──────────────────────────────────────────────────────────
+const FIREBASE_CONFIG = {
+  apiKey:            "YOUR_API_KEY",
+  authDomain:        "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId:         "YOUR_PROJECT_ID",
+  storageBucket:     "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId:             "YOUR_APP_ID"
+};
+// ──────────────────────────────────────────────────────────
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const db      = firebase.firestore();
+const storage = firebase.storage();
+
+// ============================================================
+// DEFAULTS
+// ============================================================
+const DEFAULT_CREDS = { user: 'admin', pass: 'church2025' };
+
+const DEFAULT_SETTINGS = {
+  siteTitle: 'SJBC MANIVILA',
+  siteSubtitle: 'Church News Portal',
+  heroTitle: 'ദൈവ വചനം — ജീവന്റെ വഴി',
+  heroSubtitle: 'The Word of God — The Way of Life',
+  heroVerse: '"കർത്താവ് എന്റെ ആട്ടിടയൻ; എനിക്ക് ഒന്നിനും കുറവില്ല"',
+  footerSub: 'Sharing the Good News • സുവിശേഷം പങ്കുവയ്ക്കുന്നു',
+  theme: '', heroBg: '', logo: '',
+  rollingAd: "🏪 John's Supermarket — Fresh Groceries | 📚 Tuition Centre — Call 9876543210 | ✈️ Christ Travel — Pilgrimage Tours | 🏥 Divine Grace Hospital — 24/7 Care",
+  bibleQuote1: { text: '"For God so loved the world that he gave his one and only Son"', ref: 'John 3:16' },
+  bibleQuote2: { text: '"I can do all things through Christ who strengthens me"', ref: 'Philippians 4:13' },
+  tickerVerses: [
+    '"കർത്താവ് എന്റെ ആട്ടിടയൻ; എനിക്ക് ഒന്നിനും കുറവില്ല" — സങ്കീർത്തനം 23:1',
+    '"For God so loved the world that he gave his one and only Son" — John 3:16',
+    '"ഞാൻ വഴിയും സത്യവും ജീവനും ആകുന്നു" — യോഹന്നാൻ 14:6',
+    '"I can do all things through Christ who strengthens me" — Philippians 4:13',
+    '"Be still and know that I am God" — Psalm 46:10',
+  ],
+  sidebarAds: [
+    { icon: '🏪', name: "John's Supermarket", desc: 'Fresh Groceries<br>Opp. Church Gate', cta: 'Visit Now →', bg: 'linear-gradient(135deg,#0d1b2a,#1b4332)' },
+    { icon: '📚', name: "St. Mary's Tuition", desc: 'Coaching Cl. 1–12<br>Admissions Open', cta: 'Enquire →', bg: 'linear-gradient(135deg,#0c1445,#1565C0)' },
+    { icon: '✈️', name: 'Christ Travel', desc: 'Pilgrimage Tours<br>Jerusalem • Rome', cta: 'Book Now →', bg: 'linear-gradient(135deg,#1a0533,#6a0dad)' },
+  ],
+  videos: [
+    { id: 'LXb3EKWsInQ', title: 'Youth Camp Highlights 2025', date: 'June 16, 2025' },
+  ],
+  gallery: [],
+  contact: {
+    churchName: 'SJBC Manivila Church',
+    pastor: 'Rev. Thomas Abraham',
+    address: 'Church Road, Thiruvananthapuram, Kerala 695001',
+    phone1: '+91 98765 43210', phone2: '+91 87654 32109',
+    email: 'info@sjbcmanivila.church',
+    website: 'www.sjbcmanivila.org',
+    serviceTime: 'Sunday 10:00 AM',
+    mapUrl: ''
+  }
+};
+
+const DEFAULT_NEWS = [
+  { id: 'news-1', title: 'ഈസ്റ്റർ ആഘോഷം — പ്രത്യേക ആരാധന 2025', category: 'Events', date: 'April 20, 2025', image: 'https://images.unsplash.com/photo-1519491050282-cf00c82424b4?w=900&auto=format&fit=crop&q=80', summary: 'ഈ വർഷത്തെ ഈസ്റ്റർ ആഘോഷം വളരെ പ്രത്യേകമായ ആരാധനകളോടെ ആഘോഷിക്കും.', content: 'ഈ വർഷത്തെ ഈസ്റ്റർ ആഘോഷം ഏപ്രിൽ 20-ന് ആരംഭിക്കും.\n\n"He is Risen! — ഹലലൂയ്യ!"', createdAt: Date.now() - 3000 },
+  { id: 'news-2', title: 'യുവജന ക്യാമ്പ് — ജൂൺ 2025', category: 'Youth', date: 'March 15, 2025', image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&auto=format&fit=crop&q=80', summary: 'ജൂൺ 14-16 തീയതികളിൽ യൂത്ത് ക്യാമ്പ് നടക്കും. രജിസ്ട്രേഷൻ ആരംഭിച്ചു.', content: 'ജൂൺ 14 മുതൽ 16 വരെ നടക്കുന്ന യുവജന ക്യാമ്പ്. ഫീ: ₹500.', createdAt: Date.now() - 2000 },
+  { id: 'news-3', title: 'New Sunday School Building Inauguration', category: 'Parish News', date: 'March 28, 2025', image: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=700&auto=format&fit=crop&q=80', summary: 'The new Sunday School building will be inaugurated by the Bishop on May 5.', content: 'The inauguration of the new Sunday School building on May 5, 2025.', createdAt: Date.now() - 1000 },
+];
+
+// ============================================================
+// localStorage HELPERS (settings & creds only)
+// ============================================================
+const LS_SETTINGS = 'sv_settings';
+const LS_CREDS    = 'sv_creds';
+
+function lsGet(key) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch { return null; } }
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) { console.error(e); } }
+
+// ============================================================
+// IN-MEMORY CACHE
+// ============================================================
+let _settings = null;
+let _news = [];
+let _creds = null;
+
+// ============================================================
+// SETTINGS (localStorage — admin device)
+// ============================================================
+function loadSettings() {
+  const stored = lsGet(LS_SETTINGS);
+  _settings = stored ? { ...DEFAULT_SETTINGS, ...stored } : { ...DEFAULT_SETTINGS };
+  if (!stored) lsSet(LS_SETTINGS, _settings);
+  return _settings;
+}
+function saveSettings(partial) {
+  _settings = { ..._settings, ...partial };
+  lsSet(LS_SETTINGS, _settings);
+}
+
+// ============================================================
+// CREDENTIALS (localStorage)
+// ============================================================
+function loadCreds() {
+  const stored = lsGet(LS_CREDS);
+  _creds = stored || { ...DEFAULT_CREDS };
+  if (!stored) lsSet(LS_CREDS, _creds);
+  return _creds;
+}
+function saveCreds(data) { _creds = data; lsSet(LS_CREDS, data); }
+
+// ============================================================
+// ★ FIREBASE NEWS — Real-time listener
+//   All visitors see the same news instantly!
+// ============================================================
+function subscribeToNews() {
+  db.collection('news')
+    .orderBy('createdAt', 'desc')
+    .onSnapshot(snapshot => {
+      if (snapshot.empty) {
+        // First time — seed default news into Firestore
+        seedDefaultNews();
+        return;
+      }
+      _news = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderNews();
+      // Refresh admin list if admin panel is open
+      const adminPage = document.getElementById('adminFullPage');
+      if (adminPage && !adminPage.classList.contains('hidden')) renderAdminList();
+    }, err => {
+      console.error('Firestore error:', err);
+      showToast('⚠️ Could not load news. Check Firebase config.');
+    });
+}
+
+async function seedDefaultNews() {
+  const batch = db.batch();
+  DEFAULT_NEWS.forEach(item => {
+    const ref = db.collection('news').doc(item.id);
+    batch.set(ref, item);
+  });
+  await batch.commit();
+}
+
+// ============================================================
+// ★ SAVE NEWS TO FIRESTORE
+// ============================================================
+async function saveNewsForm() {
+  const editId  = document.getElementById('editingId').value;
+  const title   = getV('newTitle').trim();
+  const cat     = document.getElementById('newCategory').value;
+  const base64  = document.getElementById('newImageData').value;
+  const summary = getV('newSummary').trim();
+  const content = getV('newContent').trim();
+  if (!title || !summary || !content) { showToast('⚠️ Fill in Title, Summary and Content.'); return; }
+
+  const imgUrl = base64 || FALLBACK;
+  const today  = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Show saving indicator
+  const btn = document.getElementById('publishBtn');
+  const origText = btn.textContent;
+  btn.textContent = '⏳ Saving...';
+  btn.disabled = true;
+
+  try {
+    if (editId) {
+      const updateData = { title, category: cat, summary, content };
+      if (base64) updateData.image = base64;
+      await db.collection('news').doc(editId).update(updateData);
+      cancelEdit();
+      showToast('✅ News updated!');
+    } else {
+      const newItem = {
+        title, category: cat, date: today,
+        image: imgUrl, summary, content,
+        createdAt: Date.now()
+      };
+      await db.collection('news').add(newItem);
+      clearForm();
+      showToast('✅ News published! All visitors can see it now.');
+    }
+  } catch(e) {
+    console.error(e);
+    showToast('❌ Save failed: ' + e.message);
+  } finally {
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+window.saveNewsForm = saveNewsForm;
+
+// ============================================================
+// ★ DELETE NEWS FROM FIRESTORE
+// ============================================================
+async function deleteNews(id) {
+  if (!confirm('Delete this article?')) return;
+  try {
+    await db.collection('news').doc(id);
+    await db.collection('news').doc(id).delete();
+    showToast('🗑 Article deleted.');
+    // onSnapshot will auto-update the list
+  } catch(e) {
+    showToast('❌ Delete failed: ' + e.message);
+  }
+}
+window.deleteNews = deleteNews;
+
+// ============================================================
+// APPLY SETTINGS TO PAGE
+// ============================================================
+function applySettings() {
+  const s = _settings || DEFAULT_SETTINGS;
+  document.getElementById('siteTitle').textContent    = s.siteTitle;
+  document.getElementById('siteSubtitle').textContent = s.siteSubtitle;
+  document.getElementById('heroTitle').textContent    = s.heroTitle;
+  document.getElementById('heroSubtitle').textContent = s.heroSubtitle;
+  document.getElementById('heroVerse').textContent    = s.heroVerse;
+  document.getElementById('footerTitle').textContent  = s.siteTitle;
+  document.getElementById('footerSub').textContent    = s.footerSub;
+  document.getElementById('pageTabTitle').textContent = s.siteTitle;
+  document.getElementById('loginChurchName').textContent = s.siteTitle;
+  document.getElementById('newsPageLogo').textContent = '✝ ' + s.siteTitle;
+
+  const heroBg = document.getElementById('heroBgImg');
+  if (s.heroBg) { heroBg.style.backgroundImage = `url(${s.heroBg})`; heroBg.style.opacity = '0.35'; }
+
+  const logoWrap = document.getElementById('heroLogoWrap');
+  const logoImg  = document.getElementById('heroLogoImg');
+  const heroCross = document.getElementById('heroCrossIcon');
+  const headerLogoArea = document.getElementById('headerLogoArea');
+  if (s.logo) {
+    logoWrap.style.display = 'block'; logoImg.src = s.logo; heroCross.style.display = 'none';
+    let hLogo = document.getElementById('headerLogoImg');
+    if (!hLogo) { hLogo = document.createElement('img'); hLogo.id = 'headerLogoImg'; hLogo.className = 'header-logo-img'; headerLogoArea.appendChild(hLogo); }
+    hLogo.src = s.logo;
+  } else {
+    logoWrap.style.display = 'none'; heroCross.style.display = 'block';
+    const hLogo = document.getElementById('headerLogoImg'); if (hLogo) hLogo.remove();
+  }
+
+  document.body.className = '';
+  const themes = ['emerald','royal','crimson','ocean','sunset','rose','teal','violet','amber','white'];
+  if (s.theme && themes.includes(s.theme)) document.body.classList.add('theme-' + s.theme);
+
+  renderRollingAd(s.rollingAd);
+  renderSidebarAds(s.sidebarAds || []);
+  renderDetailAds(s.sidebarAds || []);
+
+  document.getElementById('bq1text').textContent = s.bibleQuote1.text;
+  document.getElementById('bq1ref').textContent  = s.bibleQuote1.ref;
+  document.getElementById('bq2text').textContent = s.bibleQuote2.text;
+  document.getElementById('bq2ref').textContent  = s.bibleQuote2.ref;
+
+  const verses = (s.tickerVerses || []).join('   •   ');
+  const el = document.getElementById('tickerContent');
+  el.textContent = verses + '   •   ' + verses;
+
+  renderVideos(s.videos || [], 'videoGridHome');
+  renderVideos(s.videos || [], 'videoGridFull');
+  renderAdminVideoList(s.videos || []);
+  renderGallery(s.gallery || []);
+  renderContact(s.contact || DEFAULT_SETTINGS.contact);
+  renderFooterContact(s.contact || DEFAULT_SETTINGS.contact);
+}
+
+// ============================================================
+// ROLLING AD
+// ============================================================
+function renderRollingAd(text) {
+  const el = document.getElementById('rollingAdContent');
+  if (!el) return;
+  const parts = (text || '').split('|').map(p => p.trim()).filter(Boolean);
+  el.innerHTML = parts.join('   &nbsp;&nbsp;|&nbsp;&nbsp;   ') + '   &nbsp;&nbsp;|&nbsp;&nbsp;   ' + parts.join('   &nbsp;&nbsp;|&nbsp;&nbsp;   ');
+}
+
+// ============================================================
+// SIDEBAR ADS
+// ============================================================
+function renderSidebarAds(ads) {
+  const wrap = document.getElementById('adSlidesWrap');
+  const dots  = document.getElementById('adDots');
+  if (!wrap || !dots) return;
+  wrap.innerHTML = ads.map((a, i) => `
+    <div class="ad-slide ${i === 0 ? 'active' : ''}">
+      <div class="ad-block" style="background:${a.bg || 'linear-gradient(135deg,#1a1a2e,#2d2d5e)'}">
+        <span class="ad-icon">${a.icon || '📢'}</span>
+        <p class="ad-name">${a.name || ''}</p>
+        <p class="ad-desc">${a.desc || ''}</p>
+        <span class="ad-cta-btn">${a.cta || 'Learn More →'}</span>
+      </div>
+    </div>
+  `).join('');
+  dots.innerHTML = ads.map((_, i) => `<span class="ad-dot ${i === 0 ? 'active' : ''}" onclick="goAdSlide(${i})"></span>`).join('');
+  currentAdSlide = 0;
+}
+function renderDetailAds(ads) {
+  const col = document.getElementById('newsDetailAds');
+  if (!col) return;
+  col.innerHTML = `<div class="ad-fixed-label-tag">Advertisement</div>` + ads.map(a => `
+    <div class="ad-side-item" style="background:${a.bg || 'linear-gradient(135deg,#1a1a2e,#2d2d5e)'}">
+      <span class="ad-icon">${a.icon || '📢'}</span>
+      <p class="ad-name">${a.name || ''}</p>
+      <p class="ad-desc">${a.desc || ''}</p>
+      <span class="ad-cta-btn">${a.cta || 'Learn More →'}</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// AD SLIDESHOW
+// ============================================================
+let currentAdSlide = 0;
+let adTimer = null;
+function goAdSlide(idx) {
+  const slides = document.querySelectorAll('.ad-slide');
+  const dotEls = document.querySelectorAll('.ad-dot');
+  if (!slides.length) return;
+  slides[currentAdSlide].classList.remove('active');
+  dotEls[currentAdSlide] && dotEls[currentAdSlide].classList.remove('active');
+  currentAdSlide = idx % slides.length;
+  slides[currentAdSlide].classList.add('active');
+  dotEls[currentAdSlide] && dotEls[currentAdSlide].classList.add('active');
+}
+function startAdCycle() {
+  if (adTimer) clearInterval(adTimer);
+  adTimer = setInterval(() => { const s = document.querySelectorAll('.ad-slide'); if (s.length) goAdSlide((currentAdSlide + 1) % s.length); }, 4500);
+}
+window.goAdSlide = goAdSlide;
+
+// ============================================================
+// VIDEOS
+// ============================================================
+function extractYtId(input) {
+  if (!input) return '';
+  const match = input.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  if (match) return match[1];
+  if (/^[A-Za-z0-9_-]{11}$/.test(input)) return input;
+  return input;
+}
+function renderVideos(videos, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = videos.map(v => `
+    <div class="video-card">
+      <div class="video-thumb-wrap">
+        <iframe class="video-iframe" src="https://www.youtube.com/embed/${v.id}" title="${v.title}" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <h4 class="video-title">${v.title}</h4>
+        <p class="video-meta">✝ Sabha Vartha • ${v.date}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// GALLERY
+// ============================================================
+function renderGallery(gallery) {
+  const el = document.getElementById('galleryGrid');
+  if (!el) return;
+  if (!gallery.length) { el.innerHTML = '<div class="gallery-empty">No photos yet. Add via Admin → Gallery.</div>'; return; }
+  el.innerHTML = gallery.map(g => `
+    <div class="gallery-item">
+      <img src="${g.img}" alt="${g.caption || ''}"/>
+      <div class="gallery-caption">${g.caption || ''}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// CONTACT
+// ============================================================
+function renderContact(c) {
+  const box = document.getElementById('contactInfoBox');
+  if (!box) return;
+  box.innerHTML = `
+    <h3 style="font-family:'Noto Serif Malayalam',serif;font-size:1.3rem;color:var(--text);margin-bottom:22px;">✝ ${c.churchName || ''}</h3>
+    ${c.pastor   ? `<div class="contact-info-row"><span class="contact-info-icon">👤</span><div><div class="contact-info-label">Pastor / Vicar</div><div class="contact-info-val">${c.pastor}</div></div></div>` : ''}
+    ${c.address  ? `<div class="contact-info-row"><span class="contact-info-icon">📍</span><div><div class="contact-info-label">Address</div><div class="contact-info-val">${c.address.replace(/\n/g,'<br>')}</div></div></div>` : ''}
+    ${c.phone1   ? `<div class="contact-info-row"><span class="contact-info-icon">📞</span><div><div class="contact-info-label">Phone</div><div class="contact-info-val">${c.phone1}${c.phone2 ? '<br>' + c.phone2 : ''}</div></div></div>` : ''}
+    ${c.email    ? `<div class="contact-info-row"><span class="contact-info-icon">✉️</span><div><div class="contact-info-label">Email</div><div class="contact-info-val"><a href="mailto:${c.email}" style="color:var(--gold)">${c.email}</a></div></div></div>` : ''}
+    ${c.website  ? `<div class="contact-info-row"><span class="contact-info-icon">🌐</span><div><div class="contact-info-label">Website</div><div class="contact-info-val"><a href="${c.website}" target="_blank" style="color:var(--gold)">${c.website}</a></div></div></div>` : ''}
+    ${c.serviceTime ? `<div class="contact-info-row"><span class="contact-info-icon">🕙</span><div><div class="contact-info-label">Service Time</div><div class="contact-info-val">${c.serviceTime}</div></div></div>` : ''}
+  `;
+  const mapBox = document.getElementById('contactMapBox');
+  if (mapBox) {
+    mapBox.innerHTML = c.mapUrl
+      ? `<div class="contact-map-wrap"><iframe src="${c.mapUrl}" allowfullscreen loading="lazy"></iframe></div>`
+      : `<div style="padding:40px;text-align:center;color:var(--text-faint)">📍 Add a Google Maps URL in Admin → Contact to show map here.</div>`;
+  }
+}
+function renderFooterContact(c) {
+  const strip = document.getElementById('footerContactStrip');
+  if (!strip) return;
+  const items = [];
+  if (c.phone1)  items.push(`<span class="footer-contact-item">📞 ${c.phone1}</span>`);
+  if (c.email)   items.push(`<span class="footer-contact-item">✉️ ${c.email}</span>`);
+  if (c.address) items.push(`<span class="footer-contact-item">📍 ${c.address.split('\n')[0]}</span>`);
+  strip.innerHTML = items.join('');
+}
+
+// ============================================================
+// SECTION NAVIGATION
+// ============================================================
+function showSection(name) {
+  ['home','parish','events','announcements','videos','gallery','contact'].forEach(s => {
+    const el = document.getElementById('sec-' + s);
+    if (el) el.classList.toggle('hidden', s !== name);
+  });
+  document.querySelectorAll('.nav-link').forEach((l, i) => {
+    const names = ['home','parish','events','announcements','videos','gallery','contact'];
+    l.classList.toggle('active', names[i] === name);
+  });
+  if (name === 'parish')        fillCategoryGrid('parishGrid', 'Parish News', _news);
+  if (name === 'events')        fillCategoryGrid('eventsGrid', 'Events', _news);
+  if (name === 'announcements') fillCategoryGrid('announcementsGrid', 'Announcement', _news);
+  window.scrollTo(0, 0);
+}
+window.showSection = showSection;
+
+function fillCategoryGrid(gridId, category, news) {
+  const el = document.getElementById(gridId);
+  if (!el) return;
+  const filtered = news.filter(n => n.category === category || (n.category || '').toLowerCase() === category.toLowerCase());
+  if (!filtered.length) { el.innerHTML = `<div class="empty-state"><span class="empty-cross">✝</span><p>No ${category} items yet.</p></div>`; return; }
+  el.innerHTML = filtered.map((item, idx) => buildNewsCard(item, idx)).join('');
+}
+
+const FALLBACK = 'https://images.unsplash.com/photo-1519491050282-cf00c82424b4?w=700&auto=format&fit=crop&q=80';
+
+function buildNewsCard(item, idx) {
+  return `
+    <div class="news-card" style="animation-delay:${idx * 0.1}s">
+      <div class="card-img-wrap" onclick="openNewsFullPage('${item.id}')" style="cursor:pointer">
+        <img class="card-img" src="${item.image || FALLBACK}" alt="${item.title}" onerror="this.src='${FALLBACK}'"/>
+        <span class="card-category-badge">${item.category}</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title" onclick="openNewsFullPage('${item.id}')" style="cursor:pointer">${item.title}</h3>
+        <p class="card-summary">${item.summary}</p>
+        <div class="card-meta">
+          <span class="card-date">📅 ${item.date}</span>
+          <span class="card-read-more" onclick="openNewsFullPage('${item.id}')">Read More →</span>
+        </div>
+        <div class="card-share-row"><button class="card-share-btn" onclick="shareNews('${item.id}',event)">🔗 Share</button></div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// RENDER NEWS (home grid)
+// ============================================================
+function renderNews() {
+  const news = _news;
+  const grid = document.getElementById('newsGrid');
+  if (!grid) return;
+  if (!news.length) {
+    grid.innerHTML = `<div class="empty-state"><span class="empty-cross">✝</span><p>Loading news...</p></div>`;
+    return;
+  }
+  grid.innerHTML = news.map((item, idx) => buildNewsCard(item, idx)).join('');
+
+  const strip = document.getElementById('newsStrip');
+  if (strip) strip.innerHTML = news.map(item => `
+    <div class="strip-card" onclick="openNewsFullPage('${item.id}')">
+      <img src="${item.image || FALLBACK}" alt="${item.title}" onerror="this.src='${FALLBACK}'"/>
+      <div class="strip-card-body">
+        <div class="strip-card-cat">${item.category}</div>
+        <h4 class="strip-card-title">${item.title}</h4>
+      </div>
+    </div>
+  `).join('');
+
+  const ticker = document.getElementById('newsTickerContent');
+  if (ticker) { const h = news.map(n => `✝  ${n.title}  •  ${n.category}  `).join('     '); ticker.textContent = h + '     ' + h; }
+}
+
+// ============================================================
+// NEWS FULL PAGE
+// ============================================================
+let currentNewsId = null;
+function openNewsFullPage(id) {
+  const item = _news.find(n => n.id === id);
+  if (!item) return;
+  currentNewsId = id;
+  document.getElementById('fullDetailImg').src = item.image || FALLBACK;
+  document.getElementById('fullDetailTitle').textContent = item.title;
+  document.getElementById('fullDetailCategory').textContent = item.category;
+  document.getElementById('fullDetailDate').textContent = '📅 ' + item.date;
+  document.getElementById('fullDetailContent').innerHTML = (item.content || '').replace(/\n/g, '<br>');
+  history.pushState({ newsId: id }, '', '#news-' + id);
+  showPage('newsFullPage');
+}
+function closeNewsFullPage() { history.pushState({}, '', window.location.pathname); showHome(); }
+window.openNewsFullPage = openNewsFullPage;
+window.closeNewsFullPage = closeNewsFullPage;
+
+function showPage(id) {
+  ['homePage','newsFullPage','adminFullPage'].forEach(p => document.getElementById(p).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+function showHome() {
+  document.getElementById('homePage').classList.remove('hidden');
+  document.getElementById('newsFullPage').classList.add('hidden');
+  document.getElementById('adminFullPage').classList.add('hidden');
+}
+window.showHome = showHome;
+
+function shareNews(id, evt) {
+  if (evt) evt.stopPropagation();
+  const item = _news.find(n => n.id === id);
+  if (!item) return;
+  const url = window.location.href.split('#')[0] + '#news-' + id;
+  if (navigator.share) navigator.share({ title: item.title + ' — SJBC Manivila', url });
+  else navigator.clipboard.writeText(url).then(() => showToast('✅ Link copied!')).catch(() => showToast('🔗 ' + url));
+}
+function shareCurrentNews() { if (currentNewsId) shareNews(currentNewsId, null); }
+window.shareNews = shareNews;
+window.shareCurrentNews = shareCurrentNews;
+
+// ============================================================
+// LOGIN
+// ============================================================
+function openLogin() { document.getElementById('loginModal').classList.add('active'); document.getElementById('loginError').textContent = ''; }
+function closeLogin() { document.getElementById('loginModal').classList.remove('active'); }
+function closeLoginOutside(e) { if (e.target === document.getElementById('loginModal')) closeLogin(); }
+window.openLogin = openLogin;
+window.closeLogin = closeLogin;
+window.closeLoginOutside = closeLoginOutside;
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (u === _creds.user && p === _creds.pass) {
+    closeLogin();
+    sessionStorage.setItem('svAdmin', '1');
+    openAdminPage();
+  } else {
+    document.getElementById('loginError').textContent = '⚠️ Invalid credentials.';
+    document.getElementById('loginPass').value = '';
+  }
+}
+window.doLogin = doLogin;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginModal').classList.contains('active')) doLogin();
+  if (e.key === 'Escape') closeLogin();
+});
+
+// ============================================================
+// ADMIN PANEL
+// ============================================================
+function openAdminPage() {
+  populateAdminForms();
+  renderAdminList();
+  renderAdminAdsList();
+  renderAdminVideoList(_settings.videos || []);
+  renderAdminGallery();
+  showPage('adminFullPage');
+}
+function closeAdminPage() { showHome(); }
+function doLogout() { sessionStorage.removeItem('svAdmin'); closeAdminPage(); }
+window.openAdminPage = openAdminPage;
+window.closeAdminPage = closeAdminPage;
+window.doLogout = doLogout;
+
+function openAdminTab(tabId, btn) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.add('hidden'));
+  document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.remove('hidden');
+  btn.classList.add('active');
+}
+window.openAdminTab = openAdminTab;
+
+function populateAdminForms() {
+  const s = _settings || DEFAULT_SETTINGS;
+  setVal('appSiteTitle', s.siteTitle); setVal('appSiteSubtitle', s.siteSubtitle);
+  setVal('appHeroTitle', s.heroTitle); setVal('appHeroSubtitle', s.heroSubtitle);
+  setVal('appHeroVerse', s.heroVerse); setVal('appFooterSub', s.footerSub);
+  setVal('q1text', s.bibleQuote1.text); setVal('q1ref', s.bibleQuote1.ref);
+  setVal('q2text', s.bibleQuote2.text); setVal('q2ref', s.bibleQuote2.ref);
+  setVal('tickerVerses', (s.tickerVerses || []).join('\n'));
+  setVal('rollingAdText', s.rollingAd);
+  const c = s.contact || DEFAULT_SETTINGS.contact;
+  setVal('ctChurchName', c.churchName); setVal('ctPastor', c.pastor); setVal('ctAddress', c.address);
+  setVal('ctPhone1', c.phone1); setVal('ctPhone2', c.phone2); setVal('ctEmail', c.email);
+  setVal('ctWebsite', c.website); setVal('ctServiceTime', c.serviceTime); setVal('ctMapUrl', c.mapUrl || '');
+  if (s.heroBg) { document.getElementById('heroBgPreview').src = s.heroBg; document.getElementById('heroBgPreview').classList.remove('hidden'); document.getElementById('heroBgPlaceholder').classList.add('hidden'); document.getElementById('heroBgRemoveBtn').classList.remove('hidden'); document.getElementById('heroBgData').value = s.heroBg; }
+  if (s.logo)   { document.getElementById('logoPreview').src = s.logo; document.getElementById('logoPreview').classList.remove('hidden'); document.getElementById('logoPlaceholder').classList.add('hidden'); document.getElementById('logoRemoveBtn').classList.remove('hidden'); document.getElementById('logoData').value = s.logo; }
+  renderThemeGrid(s.theme);
+}
+function setVal(id, val) { const el = document.getElementById(id); if (el) el.value = val || ''; }
+
+// ============================================================
+// THEME
+// ============================================================
+const THEMES = [
+  { key: '', label: 'Default', bg: 'linear-gradient(135deg,#0b0f1a,#d4a017)' },
+  { key: 'emerald', label: 'Emerald', bg: 'linear-gradient(135deg,#061a10,#22c55e)' },
+  { key: 'royal',   label: 'Royal',   bg: 'linear-gradient(135deg,#06061a,#818cf8)' },
+  { key: 'crimson', label: 'Crimson', bg: 'linear-gradient(135deg,#1a0609,#f43f5e)' },
+  { key: 'ocean',   label: 'Ocean',   bg: 'linear-gradient(135deg,#030d1a,#0ea5e9)' },
+  { key: 'sunset',  label: 'Sunset',  bg: 'linear-gradient(135deg,#1a0c00,#f97316)' },
+  { key: 'rose',    label: 'Rose',    bg: 'linear-gradient(135deg,#1a060f,#ec4899)' },
+  { key: 'teal',    label: 'Teal',    bg: 'linear-gradient(135deg,#00131a,#14b8a6)' },
+  { key: 'violet',  label: 'Violet',  bg: 'linear-gradient(135deg,#0f0620,#a855f7)' },
+  { key: 'amber',   label: 'Amber',   bg: 'linear-gradient(135deg,#120900,#f59e0b)' },
+  { key: 'white',   label: 'Light',   bg: 'linear-gradient(135deg,#e2e8f0,#1e40af)' },
+];
+function renderThemeGrid(selected) {
+  const el = document.getElementById('themeGrid');
+  if (!el) return;
+  el.innerHTML = THEMES.map(t => `
+    <div class="theme-swatch ${selected === t.key ? 'selected' : ''}" style="background:${t.bg}" onclick="applyTheme('${t.key}',this)">${t.label}</div>
+  `).join('');
+}
+function applyTheme(key, el) {
+  document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  document.body.className = '';
+  const themes = ['emerald','royal','crimson','ocean','sunset','rose','teal','violet','amber','white'];
+  if (key && themes.includes(key)) document.body.classList.add('theme-' + key);
+  saveSettings({ theme: key });
+  showToast('🎨 Theme applied!');
+}
+window.applyTheme = applyTheme;
+
+function applyCustomTheme() {
+  const accent = document.getElementById('customAccent').value;
+  const bg     = document.getElementById('customBg').value;
+  document.documentElement.style.setProperty('--gold', accent);
+  document.documentElement.style.setProperty('--gold-lt', accent);
+  document.documentElement.style.setProperty('--amber', accent);
+  document.documentElement.style.setProperty('--ink', bg);
+  document.documentElement.style.setProperty('--deep', bg);
+  showToast('🎨 Custom theme applied!');
+}
+window.applyCustomTheme = applyCustomTheme;
+
+// ============================================================
+// APPEARANCE SAVES
+// ============================================================
+function saveAppearanceText() {
+  saveSettings({
+    siteTitle: getV('appSiteTitle'), siteSubtitle: getV('appSiteSubtitle'),
+    heroTitle: getV('appHeroTitle'), heroSubtitle: getV('appHeroSubtitle'),
+    heroVerse: getV('appHeroVerse'), footerSub: getV('appFooterSub')
+  });
+  applySettings();
+  showToast('✅ Text saved!');
+}
+window.saveAppearanceText = saveAppearanceText;
+
+function saveHeroBg() { const b = document.getElementById('heroBgData').value; saveSettings({ heroBg: b }); applySettings(); showToast('✅ Background saved!'); }
+function removeHeroBg() { resetImgField('heroBgData','heroBgFile','heroBgPreview','heroBgPlaceholder','heroBgRemoveBtn'); saveSettings({ heroBg: '' }); document.getElementById('heroBgImg').style.backgroundImage = ''; }
+function saveLogo() { const b = document.getElementById('logoData').value; saveSettings({ logo: b }); applySettings(); showToast('✅ Logo saved!'); }
+function removeLogo() { resetImgField('logoData','logoFile','logoPreview','logoPlaceholder','logoRemoveBtn'); saveSettings({ logo: '' }); document.getElementById('heroLogoWrap').style.display = 'none'; document.getElementById('heroCrossIcon').style.display = 'block'; const h = document.getElementById('headerLogoImg'); if (h) h.remove(); }
+window.saveHeroBg = saveHeroBg; window.removeHeroBg = removeHeroBg;
+window.saveLogo = saveLogo; window.removeLogo = removeLogo;
+
+// ============================================================
+// ADS
+// ============================================================
+function saveRollingAd() { const text = getV('rollingAdText'); saveSettings({ rollingAd: text }); renderRollingAd(text); showToast('✅ Rolling ad saved!'); }
+function addSidebarAd() {
+  const ads = (_settings.sidebarAds || []).slice();
+  if (ads.length >= 6) { showToast('⚠️ Max 6 ads allowed.'); return; }
+  const icon = getV('adIcon') || '📢'; const name = getV('adTitle'); const desc = getV('adSubtitle');
+  const cta  = getV('adCta') || 'Learn More →'; const bg = getV('adBg') || 'linear-gradient(135deg,#1a1a2e,#2d2d5e)';
+  if (!name) { showToast('⚠️ Enter ad title.'); return; }
+  ads.push({ icon, name, desc, cta, bg });
+  saveSettings({ sidebarAds: ads }); renderSidebarAds(ads); renderDetailAds(ads); renderAdminAdsList();
+  setVal('adTitle',''); setVal('adSubtitle',''); setVal('adIcon',''); setVal('adCta',''); setVal('adBg','');
+  showToast('✅ Ad saved!');
+}
+function deleteSidebarAd(i) {
+  const ads = (_settings.sidebarAds || []).slice(); ads.splice(i, 1);
+  saveSettings({ sidebarAds: ads }); renderSidebarAds(ads); renderDetailAds(ads); renderAdminAdsList();
+  showToast('🗑 Ad removed.');
+}
+window.saveRollingAd = saveRollingAd; window.addSidebarAd = addSidebarAd; window.deleteSidebarAd = deleteSidebarAd;
+
+function renderAdminAdsList() {
+  const el = document.getElementById('adminAdsList');
+  if (!el) return;
+  const ads = (_settings.sidebarAds || []);
+  el.innerHTML = ads.map((a, i) => `
+    <div class="admin-list-item">
+      <span style="font-size:1.6rem">${a.icon}</span>
+      <div style="flex:1"><div class="admin-list-label">${a.name}</div><div class="admin-list-sub">${a.desc}</div></div>
+      <button class="admin-btn-danger" onclick="deleteSidebarAd(${i})">🗑 Remove</button>
+    </div>
+  `).join('') || '<p style="color:var(--text-faint);font-size:.88rem">No ads yet.</p>';
+}
+
+// ============================================================
+// VIDEOS
+// ============================================================
+function addVideo() {
+  const videos = ((_settings.videos || [])).slice();
+  const rawUrl = getV('vidUrl'); const vidId = extractYtId(rawUrl);
+  const title  = getV('vidTitle');
+  const date   = getV('vidDate') || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  if (!vidId || !title) { showToast('⚠️ Enter video title and URL.'); return; }
+  videos.unshift({ id: vidId, title, date });
+  saveSettings({ videos }); renderVideos(videos, 'videoGridHome'); renderVideos(videos, 'videoGridFull'); renderAdminVideoList(videos);
+  setVal('vidTitle',''); setVal('vidUrl',''); setVal('vidDate','');
+  showToast('✅ Video saved!');
+}
+function deleteVideo(i) {
+  const videos = ((_settings.videos || [])).slice(); videos.splice(i, 1);
+  saveSettings({ videos }); renderVideos(videos, 'videoGridHome'); renderVideos(videos, 'videoGridFull'); renderAdminVideoList(videos);
+  showToast('🗑 Video removed.');
+}
+window.addVideo = addVideo; window.deleteVideo = deleteVideo;
+
+function renderAdminVideoList(videos) {
+  const el = document.getElementById('adminVideoList');
+  if (!el) return;
+  el.innerHTML = (videos || []).map((v, i) => `
+    <div class="admin-list-item">
+      <span style="font-size:1.4rem">📺</span>
+      <div style="flex:1"><div class="admin-list-label">${v.title}</div><div class="admin-list-sub">${v.date} — ID: ${v.id}</div></div>
+      <button class="admin-btn-danger" onclick="deleteVideo(${i})">🗑 Remove</button>
+    </div>
+  `).join('') || '<p style="color:var(--text-faint);font-size:.88rem">No videos yet.</p>';
+}
+
+// ============================================================
+// GALLERY
+// ============================================================
+function addGalleryPhoto() {
+  const gallery = ((_settings.gallery || [])).slice();
+  const base64  = document.getElementById('galleryImgData').value;
+  const caption = getV('galleryCaption');
+  if (!base64) { showToast('⚠️ Upload a photo.'); return; }
+  gallery.unshift({ img: base64, caption });
+  saveSettings({ gallery }); renderGallery(gallery); renderAdminGallery();
+  resetImgField('galleryImgData','galleryFile','galleryPreview','galleryPlaceholder','galleryRemoveBtn');
+  setVal('galleryCaption','');
+  showToast('✅ Photo saved!');
+}
+function deleteGalleryPhoto(i) {
+  const gallery = ((_settings.gallery || [])).slice(); gallery.splice(i, 1);
+  saveSettings({ gallery }); renderGallery(gallery); renderAdminGallery();
+  showToast('🗑 Photo removed.');
+}
+window.addGalleryPhoto = addGalleryPhoto; window.deleteGalleryPhoto = deleteGalleryPhoto;
+
+function renderAdminGallery() {
+  const el = document.getElementById('galleryAdminGrid');
+  if (!el) return;
+  const gallery = _settings.gallery || [];
+  el.innerHTML = gallery.map((g, i) => `
+    <div class="gallery-admin-item">
+      <img src="${g.img}" alt="${g.caption || ''}"/>
+      <button class="gallery-admin-del" onclick="deleteGalleryPhoto(${i})">✕</button>
+    </div>
+  `).join('') || '<p style="color:var(--text-faint);font-size:.88rem;grid-column:1/-1">No photos yet.</p>';
+}
+
+// ============================================================
+// BIBLE QUOTES + TICKER
+// ============================================================
+function saveQuotes() {
+  saveSettings({ bibleQuote1: { text: getV('q1text'), ref: getV('q1ref') }, bibleQuote2: { text: getV('q2text'), ref: getV('q2ref') } });
+  applySettings(); showToast('✅ Quotes saved!');
+}
+function saveTicker() {
+  const lines = getV('tickerVerses').split('\n').map(l => l.trim()).filter(Boolean);
+  saveSettings({ tickerVerses: lines }); applySettings(); showToast('✅ Ticker saved!');
+}
+window.saveQuotes = saveQuotes; window.saveTicker = saveTicker;
+
+// ============================================================
+// CONTACT
+// ============================================================
+function saveContact() {
+  saveSettings({ contact: {
+    churchName: getV('ctChurchName'), pastor: getV('ctPastor'), address: getV('ctAddress'),
+    phone1: getV('ctPhone1'), phone2: getV('ctPhone2'), email: getV('ctEmail'),
+    website: getV('ctWebsite'), serviceTime: getV('ctServiceTime'), mapUrl: getV('ctMapUrl')
+  }});
+  applySettings(); showToast('✅ Contact saved!');
+}
+window.saveContact = saveContact;
+
+// ============================================================
+// SECURITY
+// ============================================================
+function changePassword() {
+  const old = document.getElementById('secOldPass').value;
+  const nw  = document.getElementById('secNewPass').value;
+  const cf  = document.getElementById('secConfPass').value;
+  const nu  = document.getElementById('secNewUser').value.trim();
+  const msg = document.getElementById('secMsg');
+  if (old !== _creds.pass) { msg.style.color = '#f87171'; msg.textContent = '⚠️ Current password is incorrect.'; return; }
+  if (nw && nw.length < 6) { msg.style.color = '#f87171'; msg.textContent = '⚠️ New password must be at least 6 characters.'; return; }
+  if (nw && nw !== cf) { msg.style.color = '#f87171'; msg.textContent = '⚠️ Passwords do not match.'; return; }
+  const newCreds = { user: nu || _creds.user, pass: nw || _creds.pass };
+  saveCreds(newCreds);
+  msg.style.color = '#4ade80'; msg.textContent = '✅ Credentials updated!';
+  ['secOldPass','secNewPass','secConfPass','secNewUser'].forEach(id => document.getElementById(id).value = '');
+}
+window.changePassword = changePassword;
+
+// ============================================================
+// ADMIN NEWS LIST
+// ============================================================
+function renderAdminList() {
+  const list = document.getElementById('adminNewsList');
+  if (!list) return;
+  if (!_news.length) { list.innerHTML = '<p style="color:var(--text-faint);font-size:.88rem">No articles yet.</p>'; return; }
+  list.innerHTML = _news.map(item => `
+    <div class="admin-news-item">
+      <img class="admin-news-thumb" src="${item.image || FALLBACK}" alt="" onerror="this.src='${FALLBACK}'"/>
+      <div class="admin-news-info">
+        <div class="admin-news-title">${item.title}</div>
+        <div class="admin-news-cat">${item.category} • ${item.date}</div>
+      </div>
+      <div class="admin-news-actions">
+        <button class="admin-btn-secondary" onclick="startEdit('${item.id}')">✏️ Edit</button>
+        <button class="admin-btn-danger" onclick="deleteNews('${item.id}')">🗑 Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function startEdit(id) {
+  const item = _news.find(n => n.id === id); if (!item) return;
+  document.getElementById('editingId').value = id;
+  setVal('newTitle', item.title); document.getElementById('newCategory').value = item.category;
+  setVal('newSummary', item.summary); setVal('newContent', item.content);
+  if (item.image) {
+    document.getElementById('imagePreview').src = item.image;
+    document.getElementById('imagePreview').classList.remove('hidden');
+    document.getElementById('uploadPlaceholder').classList.add('hidden');
+    document.getElementById('removeImageBtn').classList.remove('hidden');
+  }
+  document.getElementById('newFormTitle').textContent = '✏️ Edit News';
+  document.getElementById('publishBtn').textContent = '💾 Save Changes';
+  document.getElementById('cancelEditBtn').classList.remove('hidden');
+  document.getElementById('tab-news').scrollTo(0, 0);
+  openAdminTab('tab-news', document.querySelector('.admin-nav-btn'));
+}
+window.startEdit = startEdit;
+
+function cancelEdit() {
+  document.getElementById('editingId').value = '';
+  document.getElementById('newFormTitle').textContent = '➕ Add News';
+  document.getElementById('publishBtn').textContent = '✝ Publish';
+  document.getElementById('cancelEditBtn').classList.add('hidden');
+  clearForm();
+}
+function clearForm() { setVal('newTitle',''); setVal('newSummary',''); setVal('newContent',''); resetImgField('newImageData','newImageFile','imagePreview','uploadPlaceholder','removeImageBtn'); }
+window.cancelEdit = cancelEdit;
+
+// ============================================================
+// IMAGE UPLOAD HELPER
+// ============================================================
+function handleImageUpload(event, dataId, previewId, placeholderId, removeBtnId) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById(dataId).value = e.target.result;
+    document.getElementById(previewId).src = e.target.result;
+    document.getElementById(previewId).classList.remove('hidden');
+    document.getElementById(placeholderId).classList.add('hidden');
+    document.getElementById(removeBtnId).classList.remove('hidden');
+  };
+  reader.readAsDataURL(file);
+}
+function removeImageField(dataId, fileId, previewId, placeholderId, removeBtnId) {
+  document.getElementById(dataId).value = '';
+  document.getElementById(fileId).value = '';
+  document.getElementById(previewId).src = '';
+  document.getElementById(previewId).classList.add('hidden');
+  document.getElementById(placeholderId).classList.remove('hidden');
+  document.getElementById(removeBtnId).classList.add('hidden');
+}
+function resetImgField(dataId, fileId, previewId, placeholderId, removeBtnId) { removeImageField(dataId, fileId, previewId, placeholderId, removeBtnId); }
+window.handleImageUpload = handleImageUpload;
+window.removeImageField = removeImageField;
+
+// ============================================================
+// UTILITY
+// ============================================================
+function getV(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); t.classList.add('show'); setTimeout(() => { t.classList.remove('show'); t.classList.add('hidden'); }, 3200); }
+window.showToast = showToast;
+
+function checkHashOnLoad() {
+  const hash = window.location.hash;
+  if (hash && hash.startsWith('#news-')) { const id = hash.replace('#news-', ''); if (id) openNewsFullPage(id); }
+}
+window.addEventListener('popstate', () => { if (!window.location.hash) showHome(); });
+
+// SLIDESHOW
+let slideshowIdx = 0, slideshowTotal = 4, slideshowTimer = null;
+function updateSlideshow() {
+  const track = document.getElementById('slideshowTrack');
+  if (!track) return;
+  track.style.transform = 'translateX(-' + (slideshowIdx * 100) + '%)';
+  document.querySelectorAll('.ad-slideshow-dot').forEach((d,i) => d.classList.toggle('active', i === slideshowIdx));
+}
+function slideshowNext() { slideshowTotal = document.querySelectorAll('.ad-slideshow-slide').length; slideshowIdx = (slideshowIdx+1) % slideshowTotal; updateSlideshow(); resetSlideshowTimer(); }
+function slideshowPrev() { slideshowTotal = document.querySelectorAll('.ad-slideshow-slide').length; slideshowIdx = (slideshowIdx-1+slideshowTotal) % slideshowTotal; updateSlideshow(); resetSlideshowTimer(); }
+function goSlideshow(i) { slideshowIdx = i; updateSlideshow(); resetSlideshowTimer(); }
+function resetSlideshowTimer() { clearInterval(slideshowTimer); slideshowTimer = setInterval(slideshowNext, 4200); }
+window.slideshowNext = slideshowNext; window.slideshowPrev = slideshowPrev; window.goSlideshow = goSlideshow;
+
+// ============================================================
+// ★ INIT — Connect to Firebase & start real-time news
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  loadCreds();
+  applySettings();
+
+  // Start real-time Firebase listener — news loads automatically
+  subscribeToNews();
+
+  startAdCycle();
+  slideshowTotal = document.querySelectorAll('.ad-slideshow-slide').length || 4;
+  resetSlideshowTimer();
+
+  if (sessionStorage.getItem('svAdmin')) openAdminPage();
+  else checkHashOnLoad();
+});
+</script>
+</body>
+</html>
